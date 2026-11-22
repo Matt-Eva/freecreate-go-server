@@ -19,7 +19,7 @@ func GetMyChapter(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries confi
 
 	args := pgx.NamedArgs{
 		"user_id": params.UserId,
-		"@chapter_uuid": params.UUID,
+		"chapter_uuid": params.UUID,
 	}
 
 	queryErr := pgCore.QueryRow(ctx, query, args).Scan(&chapter)

@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Writing UUID
 
   const writingUuid = document.getElementById("writing_uuid").value;
+  console.log(writingUuid);
 
   // ========== EDIT WRITING SECTION ===================================
 
@@ -362,7 +363,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const chapterCard = document.createElement("article");
 
     const title = document.createElement("p");
-    title.textContent = data.title;
+    title.textContent = `Chapter Title: ${data.title}`;
 
     const chapterNumberSection = document.createElement("section");
 
@@ -375,7 +376,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
     chapterNumber.append(chapterNumberSpan);
 
-    chapterNumberSection.append(chapterNumber);
+    const updateChapterNumberForm = document.createElement("form");
+    updateChapterNumberForm.className = "update_chapter_number_form";
+    updateChapterNumberForm.id = `${data.uuid}_update_chapter_number_form`;
+    updateChapterNumberForm.hidden = true;
+
+    const chapterNumberInputLabel = document.createElement("label");
+    chapterNumberInputLabel.textContent = "New Chapter Number";
+    chapterNumberInputLabel.for = `${data.uuid}_new_chapter_number_input`;
+
+    const chapterNumberInput = document.createElement("input");
+    chapterNumberInput.id = `${data.uuid}_new_chapter_number_input`;
+    chapterNumberInput.name = "new_chapter_number_input";
+    chapterNumberInput.type = "number";
+
+    const hiddenChapterUuidInput = document.createElement("input");
+    hiddenChapterUuidInput.hidden = true;
+    hiddenChapterUuidInput.name = "chapter_uuid_input";
+    hiddenChapterUuidInput.value = `${data.uuid}`;
+
+    const submitChapterNumberInput = document.createElement("input");
+    submitChapterNumberInput.type = "submit";
+
+    updateChapterNumberForm.append(
+      chapterNumberInputLabel,
+      chapterNumberInput,
+      hiddenChapterUuidInput,
+      submitChapterNumberInput,
+    );
+
+    updateChapterNumberForm.addEventListener(
+      "submit",
+      handleUpdateChapterNumber,
+    );
+
+    const toggleChapterNumberFormButton = document.createElement("button");
+    toggleChapterNumberFormButton.textContent = "Edit Chapter Number";
+    toggleChapterNumberFormButton.className =
+      "reveal_update_chapter_number_form_button";
+    toggleChapterNumberFormButton.id = `${data.uuid}_reveal_update_chapter_number_form_button`;
+    toggleChapterNumberFormButton.name = `${data.uuid}`;
+
+    toggleChapterNumberFormButton.addEventListener(
+      "click",
+      toggleUpdateChapterNumberForm,
+    );
+
+    chapterNumberSection.append(
+      chapterNumber,
+      updateChapterNumberForm,
+      toggleChapterNumberFormButton,
+    );
+
+    const editLink = document.createElement("a");
+    editLink.textContent = "edit chapter";
+    editLink.href = `/writing/${writingUuid}/chapter/${data.uuid}/edit`;
+
+    console.log(editLink);
+
+    const viewLink = document.createElement("a");
 
     const published = document.createElement("p");
     if (data.published) {
@@ -384,7 +443,7 @@ document.addEventListener("DOMContentLoaded", () => {
       published.textContent = "Unpublished";
     }
 
-    chapterCard.append(title, chapterNumberSection, published);
+    chapterCard.append(title, chapterNumberSection, editLink, published);
 
     chapterContainer.prepend(chapterCard);
   }
