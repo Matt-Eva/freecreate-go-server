@@ -435,6 +435,8 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log(editLink);
 
     const viewLink = document.createElement("a");
+    viewLink.textContent = "view chapter";
+    viewLink.href = `/my-writing/${writingUuid}/my-chapter/${data.uuid}`;
 
     const published = document.createElement("p");
     if (data.published) {
@@ -443,7 +445,13 @@ document.addEventListener("DOMContentLoaded", () => {
       published.textContent = "Unpublished";
     }
 
-    chapterCard.append(title, chapterNumberSection, editLink, published);
+    chapterCard.append(
+      title,
+      chapterNumberSection,
+      editLink,
+      viewLink,
+      published,
+    );
 
     chapterContainer.prepend(chapterCard);
   }
