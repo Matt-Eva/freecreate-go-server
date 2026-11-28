@@ -76,11 +76,11 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 
 		router.Get("/my-writing/{writing_uuid}/stats", web_page_handlers.MyWritingStatsPageHandler(templates, sessionStore, valkeyClient))
 
-		router.Get("/writing/{writing_uuid}/edit", web_page_handlers.EditWritingPageHandler(*templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
+		router.Get("/my-writing/{writing_uuid}/edit", web_page_handlers.EditWritingPageHandler(*templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
 		router.Get("/my-writing/{writing_uuid}/my-chapter/{chapter_uuid}", web_page_handlers.MyChapterPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
-		router.Get("/writing/{writing_uuid}/chapter/{chapter_uuid}/edit", web_page_handlers.EditChapterPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
+		router.Get("/my-writing/{writing_uuid}/my-chapter/{chapter_uuid}/edit", web_page_handlers.EditChapterPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
 		router.Get("/my-library", web_page_handlers.MyLibraryPageHandler(templates))
 
