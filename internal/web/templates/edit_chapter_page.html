@@ -26,7 +26,49 @@
 
 
         <div id="page_content">
-          <h2>{{ .Writing.Title }}</h2>
+          <section>
+            <div>
+              <a href="/my-writing/{{ .Writing.UUID }}/edit">edit writing</a>
+            </div>
+            <div>
+              <button id="publish_button">
+                {{ if .Chapter.Published }}Unpublish{{ else }}Publish{{ end }}
+              </button>
+            </div>
+          </section>
+          <section>
+            <form id="edit_chapter_info_form">
+              <label for="edit_chapter_title_input">Title</label>
+              <input
+                type="text"
+                id="edit_chapter_title"
+                value="{{ .Chapter.Title }}"
+                disabled
+              />
+              <label for="edit_chapter_number_input">Chapter Number</label>
+              <input
+                type="number"
+                id="edit_chapter_number"
+                value="{{ .Chapter.ChapterNumber }}"
+                disabled
+              />
+              <input type="submit" value="save" hidden />
+            </form>
+            <button id="edit_chapter_info_button">Edit</button>
+          </section>
+          <section>
+            <div id="editor-wrapper">
+              <div
+                id="lexical-editor"
+                contenteditable="true"
+                role="textbox"
+                aria-label="Rich text editor"
+                aria-multiline="true"
+              ></div>
+              <h4><label for="lexical-state">Editor state:</label></h4>
+              <textarea id="lexical-state" readonly></textarea>
+            </div>
+          </section>
         </div>
       </div>
 
