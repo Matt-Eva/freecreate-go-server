@@ -12,13 +12,13 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func GetMyChapter(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, params pg_core_types.GetMyChapterParams)(pg_core_types.Chapter, *api_error.Error){
+func GetMyChapter(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, params pg_core_types.GetMyChapterParams) (pg_core_types.Chapter, *api_error.Error) {
 	var chapter pg_core_types.Chapter
 
 	query := pgCoreQueries.GetMyChapter()
 
 	args := pgx.NamedArgs{
-		"user_id": params.UserId,
+		"user_id":      params.UserId,
 		"chapter_uuid": params.UUID,
 	}
 
@@ -26,9 +26,9 @@ func GetMyChapter(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries confi
 	if queryErr != nil {
 		logger.Log(queryErr)
 		apiErr := &api_error.Error{
-			Code: http.StatusInternalServerError,
+			Code:    http.StatusInternalServerError,
 			Message: api_error.InteralServerErrorMessage,
-			Error: queryErr,
+			Error:   queryErr,
 		}
 
 		return chapter, apiErr

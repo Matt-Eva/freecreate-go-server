@@ -46,11 +46,11 @@ func UpdateWriting(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries conf
 			err := errors.New(msg)
 
 			apiErr := &api_error.Error{
-				Code: http.StatusUnprocessableEntity,
+				Code:    http.StatusUnprocessableEntity,
 				Message: msg,
-				Error: err,
+				Error:   err,
 			}
-			
+
 			return updatedWriting, apiErr
 		}
 

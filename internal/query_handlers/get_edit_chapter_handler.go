@@ -11,12 +11,12 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func HandleGetEditChapter(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries, userId int64, writingUuid uuid.UUID, chapterUuid uuid.UUID)(pg_core_types.MyWriting, pg_core_types.Chapter, *api_error.Error){
+func HandleGetEditChapter(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries, userId int64, writingUuid uuid.UUID, chapterUuid uuid.UUID) (pg_core_types.MyWriting, pg_core_types.Chapter, *api_error.Error) {
 	var myWriting pg_core_types.MyWriting
 	var myChapter pg_core_types.Chapter
 
 	getMyWritingParams := pg_core_types.GetMyWritingParams{
-		UUID: writingUuid,
+		UUID:   writingUuid,
 		UserId: userId,
 	}
 
@@ -27,7 +27,7 @@ func HandleGetEditChapter(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueri
 
 	getMyChapterParams := pg_core_types.GetMyChapterParams{
 		UserId: userId,
-		UUID: chapterUuid,
+		UUID:   chapterUuid,
 	}
 
 	myChapter, getMyChapterErr := pg_core_queries.GetMyChapter(ctx, pgCore, pgCoreQueries, getMyChapterParams)

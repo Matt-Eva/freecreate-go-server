@@ -12,7 +12,7 @@ type PgCoreQueries struct {
 	createUser           string
 	getUserInfo          string
 	deleteUser           string
-	getUserUUID string
+	getUserUUID          string
 	updateUserInfo       string
 	createCreator        string
 	getMyCreators        string
@@ -25,7 +25,7 @@ type PgCoreQueries struct {
 	createChapter        string
 	updateChapterNumber  string
 	getMyWritingChapters string
-	getMyChapter string
+	getMyChapter         string
 }
 
 func (q PgCoreQueries) GetUserByEmail() string {

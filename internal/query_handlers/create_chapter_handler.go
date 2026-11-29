@@ -52,7 +52,7 @@ func HandleCreateChapter(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQuerie
 
 	createChapterContentParams := pg_content_types.CreateChapterContentParams{
 		ChapterUUID: createdChapter.UUID,
-		UserUuid: userUuid,
+		UserUuid:    userUuid,
 	}
 
 	createChapterContentErr := pg_content_queries.CreateChapterContent(ctx, createdChapter.ContentDb, pgContentPools, pgContentQueries, createChapterContentParams)

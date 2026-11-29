@@ -3,11 +3,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ============== CSRF Token ===============
 
-  const csrfToken = document.getElementsByName("gorilla.csrf.Token")[0].value;
-  if (!csrfToken) {
-    console.error("could not retrieve csrfToken!", csrfToken);
-    return;
-  }
+  // const csrfToken = document.getElementsByName("gorilla.csrf.Token")[0].value;
+  // if (!csrfToken) {
+  //   console.error("could not retrieve csrfToken!", csrfToken);
+  //   return;
+  // }
+  // console.log(csrfToken);
 
   // ============== DOM Elements ============
   const updateProfileForm = document.getElementById("update_profile_form");
@@ -54,6 +55,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function updateProfile(username, userHandle, isAdult, readingHistory) {
+    const csrfToken = document.getElementsByName("gorilla.csrf.Token")[0].value;
+    if (!csrfToken) {
+      console.error("could not retrieve csrfToken!", csrfToken);
+      return;
+    }
+    console.log(csrfToken);
+
     const requestBody = {
       username,
       userHandle,
@@ -61,10 +69,12 @@ document.addEventListener("DOMContentLoaded", () => {
       readingHistory,
     };
 
+    console.log(csrfToken);
+
     const requestObject = {
       method: "PATCH",
       headers: {
-        "Conte-Type": "application/json",
+        "Content-Type": "application/json",
         "X-CSRF-Token": csrfToken,
       },
       body: JSON.stringify(requestBody),

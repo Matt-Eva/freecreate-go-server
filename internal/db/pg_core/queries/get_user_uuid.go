@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func GetUserUuid(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, userId int64)(uuid.UUID, *api_error.Error){
+func GetUserUuid(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, userId int64) (uuid.UUID, *api_error.Error) {
 	var uuid uuid.UUID
 
 	query := pgCoreQueries.GetUserUUID()
@@ -26,9 +26,9 @@ func GetUserUuid(ctx context.Context, pgCore *pgxpool.Pool, pgCoreQueries config
 		logger.Log(queryErr)
 
 		apiErr := &api_error.Error{
-			Code: http.StatusInternalServerError,
+			Code:    http.StatusInternalServerError,
 			Message: api_error.InteralServerErrorMessage,
-			Error: queryErr,
+			Error:   queryErr,
 		}
 
 		return uuid, apiErr

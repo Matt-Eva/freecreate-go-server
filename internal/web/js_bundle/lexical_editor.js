@@ -13,12 +13,6 @@ import {
 
 export default function initLexical() {
   const lexicalRoot = document.getElementById("lexical-editor");
-  const editorSaveButton = document.getElementById("editor_save_button");
-  console.log(editorSaveButton);
-  const writingUuid = document.getElementById("writing_uuid").value;
-  console.log(writingUuid);
-  const chapterUuid = document.getElementById("chapter_uuid").value;
-  console.log(chapterUuid);
 
   let timeoutId;
 
@@ -29,7 +23,15 @@ export default function initLexical() {
     console.log("lexical editor not present");
   }
 
-  function runLexical() {
+  async function runLexical() {
+    const editorSaveButton = document.getElementById("editor_save_button");
+    const chapterUuid = document.getElementById("chapter_uuid").value;
+    const chapterContentDb =
+      document.getElementById("chapter_content_db").value;
+    console.log(chapterContentDb);
+
+    const data = await fetchJsonContent(chapterUuid, chapterContentDb);
+
     const AppExtension = defineExtension({
       $initialEditorState() {
         $getRoot().append(
@@ -48,6 +50,7 @@ export default function initLexical() {
           editor.read("force-commit", () => {
             const jsonState = editor.getEditorState().toJSON();
             console.log(jsonState);
+            updateChapterContent(chapterUuid, chapterContentDb, jsonState);
           });
         });
 
@@ -76,5 +79,68 @@ export default function initLexical() {
 
     const editor = buildEditorFromExtensions(AppExtension);
     editor.setRootElement(lexicalRoot);
+  }
+}
+
+async function fetchJsonContent(chapterUuid, chapterContentDb) {
+  try {
+    const res = await fetch(
+      `/web-api/json-chapter-content/${chapterUuid}/${chapterContentDb}`,
+    );
+    if (!res.ok) {
+      const error = await res.text();
+      throw new Error(error);
+    } else if (res.redirected) {
+      window.location.href = res.url;
+    } else {
+      const data = await res.json();
+      console.log(data);
+      return data;
+    }
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function updateChapterContent(
+  chapterUuid,
+  chapterContentDb,
+  jsonContent,
+) {
+  const csrfToken = document.getElementsByName("gorilla.csrf.Token")[0].value;
+  if (!csrfToken) {
+    console.error("could not retrieve csrfToken!", csrfToken);
+    return;
+  }
+  console.log(csrfToken);
+  const requestBody = {
+    jsonContent,
+  };
+
+  const requestObject = {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-Token": csrfToken,
+    },
+    body: JSON.stringify(requestBody),
+  };
+
+  try {
+    const res = await fetch(
+      `/web-api/chapter-content/${chapterUuid}/${chapterContentDb}`,
+      requestObject,
+    );
+    if (!res.ok) {
+      const error = await res.text();
+      throw new Error(error);
+    } else if (res.redirected) {
+      window.location.href = res.url;
+    } else {
+      const data = await res.json();
+      console.log(data);
+    }
+  } catch (error) {
+    console.error(error);
   }
 }

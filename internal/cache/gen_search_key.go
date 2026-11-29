@@ -5,13 +5,13 @@ import (
 	"slices"
 )
 
-func genSearchKey(searchType string, writingType string, datePosted string, topics []string, tags []string)(string){
+func genSearchKey(searchType string, writingType string, datePosted string, topics []string, tags []string) string {
 
 	searchKey := searchType + ":" + writingType + ":" + datePosted
 
 	slices.Sort(topics)
 
-	for _, val := range topics{
+	for _, val := range topics {
 		searchKey = searchKey + ":" + val
 	}
 

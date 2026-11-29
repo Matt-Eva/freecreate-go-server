@@ -26,8 +26,12 @@
 
 
         <div id="page_content">
-          <input type="hidden" value="{{ .Writing.UUID }}" id="writing_uuid" />
           <input type="hidden" value="{{ .Chapter.UUID }}" id="chapter_uuid" />
+          <input
+            type="hidden"
+            value="{{ .Chapter.ContentDb }}"
+            id="chapter_content_db"
+          />
           <section>
             <div>
               <a href="/my-writing/{{ .Writing.UUID }}/edit">edit writing</a>

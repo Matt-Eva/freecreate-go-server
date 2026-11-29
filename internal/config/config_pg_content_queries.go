@@ -7,16 +7,21 @@ import (
 )
 
 type PgContentQueries struct {
-	createChapterContent string
+	createChapterContent  string
 	getJsonChapterContent string
+	updateChapterContent  string
 }
 
 func (q PgContentQueries) CreateChapterContent() string {
 	return q.createChapterContent
 }
 
-func (q PgContentQueries) GetJsonChapterContent() string{
+func (q PgContentQueries) GetJsonChapterContent() string {
 	return q.getJsonChapterContent
+}
+
+func (q PgContentQueries) UpdateChapterContent() string {
+	return q.updateChapterContent
 }
 
 func ConfigPgContentQueries() (PgContentQueries, error) {
@@ -35,6 +40,13 @@ func ConfigPgContentQueries() (PgContentQueries, error) {
 		return q, getJsonChapterContentError
 	}
 	q.getJsonChapterContent = string(getJsonChapterContent)
+
+	updateChapterContent, updateChapterContentError := os.ReadFile(filepath.Join("./internal/db/pg_content/query_files", "update_chapter_content.sql"))
+	if updateChapterContentError != nil {
+		logger.Log(updateChapterContentError)
+		return q, updateChapterContentError
+	}
+	q.updateChapterContent = string(updateChapterContent)
 
 	return q, nil
 }
