@@ -41,6 +41,7 @@ func GetJsonChapterContent(ctx context.Context, pgContentPools config.PgContentP
 
 	args := pgx.NamedArgs {
 		"chapter_uuid": params.ChapterUuid,
+		"user_uuid": params.UserUuid,
 	}
 
 	queryErr := contentDb.QueryRow(ctx, query, args).Scan(&jsonChapterContent)

@@ -2,7 +2,6 @@ package web_page_handlers
 
 import (
 	"freecreate/internal/config"
-	pg_content_types "freecreate/internal/db/pg_content/types"
 	pg_core_types "freecreate/internal/db/pg_core/types"
 	"freecreate/internal/lib/api_error"
 	"freecreate/internal/lib/logger"
@@ -47,7 +46,7 @@ func EditChapterPageHandler(template *template.Template, sessionStore *sessions.
 			return
 		}
 
-		writing, chapter, jsonChapterContent, getEditChapterErr := query_handlers.HandleGetEditChapter(ctx, pgCore, pgCoreQueries, pgContentPools, pgContentQueries, userId, writingUuid, chapterUuid)
+		writing, chapter, getEditChapterErr := query_handlers.HandleGetEditChapter(ctx, pgCore, pgCoreQueries, pgContentPools, pgContentQueries, userId, writingUuid, chapterUuid)
 		if getEditChapterErr != nil {
 			http.Error(w, getEditChapterErr.Message, getEditChapterErr.Code)
 			return
@@ -57,7 +56,6 @@ func EditChapterPageHandler(template *template.Template, sessionStore *sessions.
 			UniversalPageData
 			Writing pg_core_types.MyWriting
 			Chapter pg_core_types.Chapter
-			JsonContent pg_content_types.JsonChapterContent
 		}
 
 		pageData := PageData{
@@ -68,7 +66,6 @@ func EditChapterPageHandler(template *template.Template, sessionStore *sessions.
 			},
 			Writing: writing,
 			Chapter: chapter,
-			JsonContent: jsonChapterContent,
 		}
 
 		err := template.ExecuteTemplate(w, "edit_chapter_page", pageData)

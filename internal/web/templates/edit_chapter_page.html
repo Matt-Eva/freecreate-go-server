@@ -26,6 +26,8 @@
 
 
         <div id="page_content">
+          <input type="hidden" value="{{ .Writing.UUID }}" id="writing_uuid" />
+          <input type="hidden" value="{{ .Chapter.UUID }}" id="chapter_uuid" />
           <section>
             <div>
               <a href="/my-writing/{{ .Writing.UUID }}/edit">edit writing</a>
@@ -65,6 +67,9 @@
                 aria-label="Rich text editor"
                 aria-multiline="true"
               ></div>
+              <div>
+                <button id="editor_save_button">Save</button>
+              </div>
               <h4><label for="lexical-state">Editor state:</label></h4>
               <textarea id="lexical-state" readonly></textarea>
             </div>

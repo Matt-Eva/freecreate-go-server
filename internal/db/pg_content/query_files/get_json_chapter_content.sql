@@ -1,1 +1,1 @@
-SELECT json_content FROM chapter_content WHERE chapter_uuid = @chapter_uuid;
+SELECT json_content FROM chapter_content WHERE chapter_uuid = @chapter_uuid AND user_uuid = @user_uuid;

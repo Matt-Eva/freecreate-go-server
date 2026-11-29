@@ -9,6 +9,7 @@ type CreateChapterContentParams struct {
 
 type GetJsonChapterContentParams struct {
 	ChapterUuid uuid.UUID
+	UserUuid uuid.UUID
 	ContentDB int
 }
 
