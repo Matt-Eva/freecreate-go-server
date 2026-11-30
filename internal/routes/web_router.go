@@ -119,6 +119,10 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 			r.Get("/json-chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.GetJsonChapterContent(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
 			r.Patch("/chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.UpdateChapterContentHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
+
+			r.Patch("/test-bundle-endpoint", func (w http.ResponseWriter, r *http.Request){
+				
+			})
 		})
 
 	})

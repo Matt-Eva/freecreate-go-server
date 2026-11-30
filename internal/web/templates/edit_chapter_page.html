@@ -26,7 +26,8 @@
 
 
         <div id="page_content">
-          <input type="hidden" value="{{ .Chapter.UUID }}" id="chapter_uuid" />
+          <button id="test">click</button>
+          <!-- <input type="hidden" value="{{ .Chapter.UUID }}" id="chapter_uuid" />
           <input
             type="hidden"
             value="{{ .Chapter.ContentDb }}"
@@ -38,7 +39,11 @@
             </div>
             <div>
               <button id="publish_button">
-                {{ if .Chapter.Published }}Unpublish{{ else }}Publish{{ end }}
+                {{ if .Chapter.Published }}
+            Unpublish
+          {{ else }}
+            Publish
+          {{ end }}
               </button>
             </div>
           </section>
@@ -77,7 +82,7 @@
               <h4><label for="lexical-state">Editor state:</label></h4>
               <textarea id="lexical-state" readonly></textarea>
             </div>
-          </section>
+          </section> -->
         </div>
       </div>
 

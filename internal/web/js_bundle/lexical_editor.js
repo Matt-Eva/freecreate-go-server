@@ -18,6 +18,7 @@ export default function initLexical() {
 
   if (lexicalRoot) {
     console.log("running lexical");
+
     runLexical();
   } else {
     console.log("lexical editor not present");
@@ -28,9 +29,70 @@ export default function initLexical() {
     const chapterUuid = document.getElementById("chapter_uuid").value;
     const chapterContentDb =
       document.getElementById("chapter_content_db").value;
-    console.log(chapterContentDb);
+    const csrfToken = document.getElementsByName("gorilla.csrf.Token")[0].value;
+    if (!csrfToken) {
+      console.error("could not retrieve csrfToken!", csrfToken);
+      return;
+    }
 
-    const data = await fetchJsonContent(chapterUuid, chapterContentDb);
+    async function fetchJsonContent(chapterUuid, chapterContentDb) {
+      try {
+        const res = await fetch(
+          `/web-api/json-chapter-content/${chapterUuid}/${chapterContentDb}`,
+        );
+        if (!res.ok) {
+          const error = await res.text();
+          throw new Error(error);
+        } else if (res.redirected) {
+          window.location.href = res.url;
+        } else {
+          const data = await res.json();
+          console.log(data);
+          return data;
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    async function updateChapterContent(
+      chapterUuid,
+      chapterContentDb,
+      jsonContent,
+    ) {
+      const requestBody = {
+        jsonContent,
+      };
+
+      const requestObject = {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": csrfToken,
+        },
+        body: JSON.stringify(requestBody),
+      };
+
+      try {
+        const res = await fetch(
+          `/web-api/chapter-content/${chapterUuid}/${chapterContentDb}`,
+          requestObject,
+        );
+        if (!res.ok) {
+          const error = await res.text();
+          throw new Error(error);
+        } else if (res.redirected) {
+          window.location.href = res.url;
+        } else {
+          const data = await res.json();
+          console.log(data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    // const data = await fetchJsonContent(chapterUuid, chapterContentDb);
 
     const AppExtension = defineExtension({
       $initialEditorState() {
@@ -79,68 +141,5 @@ export default function initLexical() {
 
     const editor = buildEditorFromExtensions(AppExtension);
     editor.setRootElement(lexicalRoot);
-  }
-}
-
-async function fetchJsonContent(chapterUuid, chapterContentDb) {
-  try {
-    const res = await fetch(
-      `/web-api/json-chapter-content/${chapterUuid}/${chapterContentDb}`,
-    );
-    if (!res.ok) {
-      const error = await res.text();
-      throw new Error(error);
-    } else if (res.redirected) {
-      window.location.href = res.url;
-    } else {
-      const data = await res.json();
-      console.log(data);
-      return data;
-    }
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-async function updateChapterContent(
-  chapterUuid,
-  chapterContentDb,
-  jsonContent,
-) {
-  const csrfToken = document.getElementsByName("gorilla.csrf.Token")[0].value;
-  if (!csrfToken) {
-    console.error("could not retrieve csrfToken!", csrfToken);
-    return;
-  }
-  console.log(csrfToken);
-  const requestBody = {
-    jsonContent,
-  };
-
-  const requestObject = {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-      "X-CSRF-Token": csrfToken,
-    },
-    body: JSON.stringify(requestBody),
-  };
-
-  try {
-    const res = await fetch(
-      `/web-api/chapter-content/${chapterUuid}/${chapterContentDb}`,
-      requestObject,
-    );
-    if (!res.ok) {
-      const error = await res.text();
-      throw new Error(error);
-    } else if (res.redirected) {
-      window.location.href = res.url;
-    } else {
-      const data = await res.json();
-      console.log(data);
-    }
-  } catch (error) {
-    console.error(error);
   }
 }
