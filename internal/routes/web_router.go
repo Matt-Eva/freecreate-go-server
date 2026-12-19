@@ -1,6 +1,7 @@
 package routes
 
 import (
+	"fmt"
 	"freecreate/internal/config"
 	"freecreate/internal/web/web_api_handlers"
 	"freecreate/internal/web/web_middleware"
@@ -121,7 +122,7 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 			r.Patch("/chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.UpdateChapterContentHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
 			r.Patch("/test-bundle-endpoint", func (w http.ResponseWriter, r *http.Request){
-				
+				fmt.Println("hit test bundle endpoint")
 			})
 		})
 

@@ -17,7 +17,7 @@ async function testEndpoint() {
         "Content-Type": "application/json",
         "X-CSRF-Token": csrfToken,
       },
-      body: JSON.stringify({}),
+      body: JSON.stringify({ hello: "world" }),
     });
     if (!res.ok) {
       const error = await res.text();
@@ -30,6 +30,6 @@ async function testEndpoint() {
   }
 }
 
-// testEndpoint();
+testEndpoint();
 
-// initLexical();
+initLexical();

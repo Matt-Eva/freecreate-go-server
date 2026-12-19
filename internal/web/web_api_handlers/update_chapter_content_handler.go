@@ -2,6 +2,7 @@ package web_api_handlers
 
 import (
 	"encoding/json"
+	"fmt"
 	"freecreate/internal/config"
 	"freecreate/internal/lib/api_error"
 	"freecreate/internal/lib/logger"
@@ -19,6 +20,7 @@ import (
 
 func UpdateChapterContentHandler(sessionStore *sessions.CookieStore, valkeyClient valkey.Client, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		fmt.Println("hit update chapter content handler")
 		ctx := r.Context()
 
 		userId, _ := web_auth.CheckAuthentication(ctx, sessionStore, valkeyClient, w, r)
@@ -58,6 +60,8 @@ func UpdateChapterContentHandler(sessionStore *sessions.CookieStore, valkeyClien
 			return
 		}
 
+		fmt.Println(body)
+
 		jsonChapterContent, updateChapterContentErr := query_handlers.HandleUpdateChapterContent(ctx, userId, chapterUuid, contentDb, body.JsonContent, pgCore, pgCoreQueries, pgContentPools, pgContentQueries)
 
 		if updateChapterContentErr != nil {
@@ -70,7 +74,7 @@ func UpdateChapterContentHandler(sessionStore *sessions.CookieStore, valkeyClien
 		}
 
 		response := Response {
-			JsonContent: jsonChapterContent.JsonContent,
+			JsonContent: jsonChapterContent,
 		}
 
 		jsonRes, marshalErr := json.Marshal(response)

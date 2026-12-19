@@ -92,7 +92,7 @@ export default function initLexical() {
       }
     }
 
-    // const data = await fetchJsonContent(chapterUuid, chapterContentDb);
+    const data = await fetchJsonContent(chapterUuid, chapterContentDb);
 
     const AppExtension = defineExtension({
       $initialEditorState() {

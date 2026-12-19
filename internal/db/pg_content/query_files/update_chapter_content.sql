@@ -6,4 +6,4 @@ WHERE
 AND
     user_uuid = @user_uuid
 RETURNING
-    (json_content);
+    json_content;

@@ -2,6 +2,7 @@ package pg_content_queries
 
 import (
 	"context"
+	"fmt"
 	"freecreate/internal/config"
 	pg_content_types "freecreate/internal/db/pg_content/types"
 	"freecreate/internal/lib/api_error"
@@ -11,8 +12,8 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-func UpdateChapterContent(ctx context.Context, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries, params pg_content_types.UpdateJsonChapterContentParams) (pg_content_types.JsonChapterContent, *api_error.Error) {
-	var jsonContent pg_content_types.JsonChapterContent
+func UpdateChapterContent(ctx context.Context, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries, params pg_content_types.UpdateJsonChapterContentParams) (map[string]any, *api_error.Error) {
+	var jsonContent map[string]any
 
 	contentDb, contentDbErr := selectContentDb(params.ContentDb, pgContentPools)
 	if contentDbErr != nil {
@@ -27,6 +28,8 @@ func UpdateChapterContent(ctx context.Context, pgContentPools config.PgContentPo
 		"json_content": params.JsonContent,
 	}
 
+	fmt.Println(args)
+
 	queryErr := contentDb.QueryRow(ctx, query, args).Scan(&jsonContent)
 	if queryErr != nil {
 		logger.Log(queryErr)
@@ -39,6 +42,8 @@ func UpdateChapterContent(ctx context.Context, pgContentPools config.PgContentPo
 
 		return jsonContent, apiErr
 	}
+
+	fmt.Println(jsonContent)
 
 	return jsonContent, nil
 }
