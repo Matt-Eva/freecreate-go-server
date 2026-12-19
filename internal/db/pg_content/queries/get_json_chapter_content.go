@@ -12,8 +12,8 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-func GetJsonChapterContent(ctx context.Context, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries, params pg_content_types.GetJsonChapterContentParams) (pg_content_types.JsonChapterContent, *api_error.Error) {
-	var jsonChapterContent pg_content_types.JsonChapterContent
+func GetJsonChapterContent(ctx context.Context, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries, params pg_content_types.GetJsonChapterContentParams) (map[string]any, *api_error.Error) {
+	var jsonChapterContent map[string]any
 
 	contentDb, contentDbErr := selectContentDb(params.ContentDB, pgContentPools)
 	if contentDbErr != nil {
@@ -40,7 +40,7 @@ func GetJsonChapterContent(ctx context.Context, pgContentPools config.PgContentP
 		return jsonChapterContent, apiErr
 	}
 
-	fmt.Println(jsonChapterContent.JsonContent)
+	fmt.Println(jsonChapterContent)
 
 	return jsonChapterContent, nil
 }

@@ -13,8 +13,8 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func HandleGetJsonChapterContent(ctx context.Context, userId int64, chapterUuid uuid.UUID, contentDb int, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries) (pg_content_types.JsonChapterContent, *api_error.Error) {
-	var jsonChapterContent pg_content_types.JsonChapterContent
+func HandleGetJsonChapterContent(ctx context.Context, userId int64, chapterUuid uuid.UUID, contentDb int, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries) (map[string]any, *api_error.Error) {
+	var jsonChapterContent map[string]any
 
 	userUuid, userUuidErr := pg_core_queries.GetUserUuid(ctx, pgCore, pgCoreQueries, userId)
 	if userUuidErr != nil {
@@ -32,7 +32,7 @@ func HandleGetJsonChapterContent(ctx context.Context, userId int64, chapterUuid 
 		return jsonChapterContent, jsonChapterContentErr
 	}
 
-	fmt.Println(jsonChapterContent.JsonContent)
+	fmt.Println(jsonChapterContent)
 
 	return jsonChapterContent, nil
 }

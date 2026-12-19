@@ -57,7 +57,7 @@ func GetJsonChapterContent(sessionStore *sessions.CookieStore, valkeyClient valk
 		}
 
 		response := Response{
-			JsonContent: jsonChapterContent.JsonContent,
+			JsonContent: jsonChapterContent,
 		}
 
 		fmt.Println(response)

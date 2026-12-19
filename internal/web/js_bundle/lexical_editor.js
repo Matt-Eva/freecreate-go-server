@@ -84,7 +84,7 @@ export default function initLexical() {
         } else if (res.redirected) {
           window.location.href = res.url;
         } else {
-          const data = await res.json();
+          const data = await res.text();
           console.log(data);
         }
       } catch (error) {
@@ -94,12 +94,15 @@ export default function initLexical() {
 
     const data = await fetchJsonContent(chapterUuid, chapterContentDb);
 
+    let initialState;
+    if (data.jsonContent !== null) {
+      initialState = data.jsonContent;
+    } else {
+      initialState = "";
+    }
+
     const AppExtension = defineExtension({
-      $initialEditorState() {
-        $getRoot().append(
-          $createParagraphNode().append($createTextNode("Hello world")),
-        );
-      },
+      $initialEditorState: initialState,
       dependencies: [
         RichTextExtension,
         ClipboardDOMImportExtension,
