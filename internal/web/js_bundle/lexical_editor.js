@@ -47,7 +47,7 @@ export default function initLexical() {
           window.location.href = res.url;
         } else {
           const data = await res.json();
-          console.log(data);
+          console.log("line 50", data);
           return data;
         }
       } catch (error) {
@@ -93,12 +93,10 @@ export default function initLexical() {
     }
 
     const data = await fetchJsonContent(chapterUuid, chapterContentDb);
+    let initialState = data.jsonContent;
 
-    let initialState;
-    if (data.jsonContent !== null) {
-      initialState = data.jsonContent;
-    } else {
-      initialState = "";
+    if (!initialState.root) {
+      initialState = null;
     }
 
     const AppExtension = defineExtension({
