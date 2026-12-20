@@ -29,6 +29,8 @@ export default function initLexical() {
     const chapterUuid = document.getElementById("chapter_uuid").value;
     const chapterContentDb =
       document.getElementById("chapter_content_db").value;
+    const savingMessage = document.getElementById("saving_message");
+    console.log("line 33", savingMessage);
     const csrfToken = document.getElementsByName("gorilla.csrf.Token")[0].value;
     if (!csrfToken) {
       console.error("could not retrieve csrfToken!", csrfToken);
@@ -74,6 +76,8 @@ export default function initLexical() {
       };
 
       try {
+        savingMessage.textContent = "Saving...";
+
         const res = await fetch(
           `/web-api/chapter-content/${chapterUuid}/${chapterContentDb}`,
           requestObject,
@@ -84,6 +88,7 @@ export default function initLexical() {
         } else if (res.redirected) {
           window.location.href = res.url;
         } else {
+          savingMessage.textContent = "Saved.";
           const data = await res.text();
           console.log(data);
         }
