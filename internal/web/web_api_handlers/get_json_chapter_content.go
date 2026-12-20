@@ -55,11 +55,9 @@ func GetJsonChapterContent(sessionStore *sessions.CookieStore, valkeyClient valk
 			JsonContent map[string]any `json:"jsonContent"`
 		}
 
-
 		response := Response{
 			JsonContent: jsonChapterContent,
 		}
-
 
 		jsonRes, marshalErr := json.Marshal(response)
 		if marshalErr != nil {

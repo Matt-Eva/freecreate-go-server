@@ -73,7 +73,7 @@ func UpdateChapterContentHandler(sessionStore *sessions.CookieStore, valkeyClien
 			JsonContent map[string]any `json:"jsonContent"`
 		}
 
-		response := Response {
+		response := Response{
 			JsonContent: jsonChapterContent,
 		}
 

@@ -202,6 +202,13 @@ type CreatedChapter struct {
 	ContentDb     int16
 }
 
+type UpdateChapterInfoParams struct {
+	UserId        int64
+	ChapterNumber int
+	ChapterTitle  string
+	UUID          uuid.UUID
+}
+
 type UpdateChapterNumberParams struct {
 	UserId        int64
 	ChapterNumber int
