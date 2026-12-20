@@ -47,8 +47,8 @@ document.addEventListener("DOMContentLoaded", () => {
     editChapterInfoMessageBlock.textContent = "";
 
     const requestBody = {
-      title: editChapterTitleInput.value,
-      number: editChapterNumberInput.value,
+      chapterTitle: editChapterTitleInput.value,
+      chapterNumber: editChapterNumberInput.value,
     };
 
     const requestObject = {

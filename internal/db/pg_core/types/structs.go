@@ -209,6 +209,11 @@ type UpdateChapterInfoParams struct {
 	UUID          uuid.UUID
 }
 
+type UpdatedChapterInfo struct {
+	Title  string
+	ChapterNumber int
+}
+
 type UpdateChapterNumberParams struct {
 	UserId        int64
 	ChapterNumber int

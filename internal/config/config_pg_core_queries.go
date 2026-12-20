@@ -23,6 +23,7 @@ type PgCoreQueries struct {
 	getMyWriting         string
 	updateWriting        string
 	createChapter        string
+	updateChapterInfo string
 	updateChapterNumber  string
 	getMyWritingChapters string
 	getMyChapter         string
@@ -86,6 +87,10 @@ func (q PgCoreQueries) UpdateWriting() string {
 
 func (q PgCoreQueries) CreateChapter() string {
 	return q.createChapter
+}
+
+func (q PgCoreQueries) UpdateChapterInfo() string{
+	return q.updateChapterInfo
 }
 
 func (q PgCoreQueries) UpdateChapterNumber() string {
@@ -207,6 +212,13 @@ func ConfigPgCoreQueries() (PgCoreQueries, error) {
 		return q, createChapterError
 	}
 	q.createChapter = string(createChapter)
+
+	updateChapterInfo, updateChapterInfoError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_chapter_info.sql"))
+	if updateChapterInfoError != nil {
+		logger.Log(updateChapterInfoError)
+		return q, updateChapterInfoError
+	}
+	q.updateChapterInfo = string(updateChapterInfo)
 
 	updateChapterNumber, updateChapterNumberError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_chapter_number.sql"))
 	if updateChapterNumberError != nil {
