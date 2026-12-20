@@ -2,7 +2,6 @@ package query_handlers
 
 import (
 	"context"
-	"fmt"
 	"freecreate/internal/config"
 	pg_content_queries "freecreate/internal/db/pg_content/queries"
 	pg_content_types "freecreate/internal/db/pg_content/types"
@@ -31,8 +30,6 @@ func HandleGetJsonChapterContent(ctx context.Context, userId int64, chapterUuid 
 	if jsonChapterContentErr != nil {
 		return jsonChapterContent, jsonChapterContentErr
 	}
-
-	fmt.Println(jsonChapterContent)
 
 	return jsonChapterContent, nil
 }

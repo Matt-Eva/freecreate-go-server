@@ -26,8 +26,8 @@
 
 
         <div id="page_content">
-          <button id="test">click</button>
           <input type="hidden" value="{{ .Chapter.UUID }}" id="chapter_uuid" />
+          <input type="hidden" value="{{ .Writing.UUID }}" id="writing_uuid" />
           <input
             type="hidden"
             value="{{ .Chapter.ContentDb }}"
@@ -63,8 +63,14 @@
                 value="{{ .Chapter.ChapterNumber }}"
                 disabled
               />
-              <input type="submit" value="save" hidden />
+              <input
+                id="submit_edit_chapter_form_button"
+                type="submit"
+                value="save"
+                hidden
+              />
             </form>
+            <p id="edit_chapter_info_message_block"></p>
             <button id="edit_chapter_info_button">Edit</button>
           </section>
           <section>

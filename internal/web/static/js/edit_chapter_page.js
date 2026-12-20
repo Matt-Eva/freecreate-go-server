@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // get csrf token
+
   const csrfToken = document.getElementsByName("gorilla.csrf.Token")[0].value;
   console.log(csrfToken);
   if (!csrfToken) {
@@ -6,29 +8,99 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  const testButton = document.getElementById("test");
+  // DOM elements
 
-  testButton.addEventListener("click", testEndpoint);
+  const chapterUuid = document.getElementById("chapter_uuid").value;
+  const writingUuid = document.getElementById("writing_uuid").value;
+  const chapterContentDb = document.getElementById("chapter_content_db").value;
 
-  async function testEndpoint() {
+  const editChapterInfoForm = document.getElementById("edit_chapter_info_form");
+  const editChapterTitleInput = document.getElementById("edit_chapter_title");
+  const editChapterNumberInput = document.getElementById("edit_chapter_number");
+  const submitEditChapterFormButton = document.getElementById(
+    "submit_edit_chapter_form_button",
+  );
+  const editChapterInfoMessageBlock = document.getElementById(
+    "edit_chapter_info_message_block",
+  );
+  const toggleEditChapterFormButton = document.getElementById(
+    "edit_chapter_info_button",
+  );
+
+  // set initial state
+
+  const chapterInfoState = {
+    title: editChapterTitleInput.value,
+    number: editChapterNumberInput.value,
+  };
+
+  // event listeners
+
+  editChapterInfoForm.addEventListener("submit", updateChapterInfo);
+
+  toggleEditChapterFormButton.addEventListener("click", toggleChapterInfoForm);
+
+  // update chapter
+
+  async function updateChapterInfo(e) {
+    e.preventDefault();
+    editChapterInfoMessageBlock.textContent = "";
+
+    const requestBody = {
+      title: editChapterTitleInput.value,
+      number: editChapterNumberInput.value,
+    };
+
+    const requestObject = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken,
+      },
+      body: JSON.stringify(requestBody),
+    };
+
     try {
-      console.log("testing-endpoint");
-      const res = await fetch("/web-api/test-bundle-endpoint", {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "X-CSRF-Token": csrfToken,
-        },
-        body: JSON.stringify({ hello: "world" }),
-      });
+      const res = await fetch(`/web-api/chapter/${chapterUuid}`, requestObject);
+
       if (!res.ok) {
         const error = await res.text();
         throw new Error(error);
+      } else if (res.redirected) {
+        window.location.href = res.url;
       } else {
-        console.log("no issues");
+        const data = await res.json();
+        console.log(data);
       }
     } catch (error) {
       console.error(error);
+      editChapterInfoMessageBlock.textContent = error.message;
+    }
+  }
+
+  // toggle chapter info form
+
+  function toggleChapterInfoForm() {
+    if (submitEditChapterFormButton.hidden) {
+      submitEditChapterFormButton.hidden = false;
+      toggleEditChapterFormButton.textContent = "cancel";
+    } else {
+      submitEditChapterFormButton.hidden = true;
+      toggleEditChapterFormButton.textContent = "edit";
+    }
+
+    if (editChapterTitleInput.disabled) {
+      editChapterTitleInput.disabled = false;
+    } else {
+      editChapterTitleInput.disabled = true;
+      editChapterTitleInput.value = chapterInfoState.title;
+    }
+
+    if (editChapterNumberInput.disabled) {
+      editChapterNumberInput.disabled = false;
+    } else {
+      editChapterNumberInput.disabled = true;
+      editChapterNumberInput.value = chapterInfoState.number;
     }
   }
 });

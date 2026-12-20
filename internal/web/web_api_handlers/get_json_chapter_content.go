@@ -2,7 +2,6 @@ package web_api_handlers
 
 import (
 	"encoding/json"
-	"fmt"
 	"freecreate/internal/config"
 	"freecreate/internal/lib/api_error"
 	"freecreate/internal/lib/logger"
@@ -56,13 +55,11 @@ func GetJsonChapterContent(sessionStore *sessions.CookieStore, valkeyClient valk
 			JsonContent map[string]any `json:"jsonContent"`
 		}
 
-		fmt.Println("json chapter content", jsonChapterContent)
 
 		response := Response{
 			JsonContent: jsonChapterContent,
 		}
 
-		fmt.Println(response)
 
 		jsonRes, marshalErr := json.Marshal(response)
 		if marshalErr != nil {

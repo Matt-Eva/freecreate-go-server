@@ -2,7 +2,6 @@ package pg_content_queries
 
 import (
 	"context"
-	"fmt"
 	"freecreate/internal/config"
 	pg_content_types "freecreate/internal/db/pg_content/types"
 	"freecreate/internal/lib/api_error"
@@ -39,8 +38,6 @@ func GetJsonChapterContent(ctx context.Context, pgContentPools config.PgContentP
 
 		return jsonChapterContent, apiErr
 	}
-
-	fmt.Println(jsonChapterContent)
 
 	return jsonChapterContent, nil
 }
