@@ -117,7 +117,6 @@ export default function initLexical() {
           });
         });
 
-        const stateRef = document.querySelector("#lexical-state");
         return editor.registerUpdateListener(({ editorState }) => {
           if (timeoutId) {
             clearTimeout(timeoutId);
@@ -126,12 +125,6 @@ export default function initLexical() {
           timeoutId = setTimeout(() => {
             console.log(editorState.toJSON());
           }, 3000);
-
-          stateRef.value = JSON.stringify(
-            editorState.read(() => editorState.toJSON(true), { editor }),
-            null,
-            2,
-          );
         });
       },
       theme: {
