@@ -210,7 +210,7 @@ type UpdateChapterInfoParams struct {
 }
 
 type UpdatedChapterInfo struct {
-	Title  string
+	Title         string
 	ChapterNumber int
 }
 

@@ -8,28 +8,28 @@ import (
 )
 
 type PgCoreQueries struct {
-	getUserByEmail       string
-	createUser           string
-	getUserInfo          string
-	deleteUser           string
-	getUserUUID          string
-	updateUserInfo       string
-	createCreator        string
-	getMyCreators        string
-	getMyCreator         string
-	getMyCreatorWritings string
-	createWriting        string
-	getMyWritings        string
-	getMyWriting         string
-	updateWriting        string
-	updateWritingLastPublished string
-	createChapter        string
-	updateChapterInfo string
-	updateChapterNumber  string
-	publishChapter string
+	getUserByEmail               string
+	createUser                   string
+	getUserInfo                  string
+	deleteUser                   string
+	getUserUUID                  string
+	updateUserInfo               string
+	createCreator                string
+	getMyCreators                string
+	getMyCreator                 string
+	getMyCreatorWritings         string
+	createWriting                string
+	getMyWritings                string
+	getMyWriting                 string
+	updateWriting                string
+	updateWritingLastPublished   string
+	createChapter                string
+	updateChapterInfo            string
+	updateChapterNumber          string
+	publishChapter               string
 	updateChapterPublishedBefore string
-	getMyWritingChapters string
-	getMyChapter         string
+	getMyWritingChapters         string
+	getMyChapter                 string
 }
 
 func (q PgCoreQueries) GetUserByEmail() string {
@@ -96,7 +96,7 @@ func (q PgCoreQueries) CreateChapter() string {
 	return q.createChapter
 }
 
-func (q PgCoreQueries) UpdateChapterInfo() string{
+func (q PgCoreQueries) UpdateChapterInfo() string {
 	return q.updateChapterInfo
 }
 
@@ -116,7 +116,7 @@ func (q PgCoreQueries) PublishChapter() string {
 	return q.publishChapter
 }
 
-func (q PgCoreQueries) UpdateChapterPublishedBefore() string{
+func (q PgCoreQueries) UpdateChapterPublishedBefore() string {
 	return q.updateChapterPublishedBefore
 }
 

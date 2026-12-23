@@ -59,25 +59,25 @@ func UpdateChapterInfoHandler(sessionStore *sessions.CookieStore, valkeyClient v
 		}
 
 		updateChapterParams := pg_core_types.UpdateChapterInfoParams{
-			UserId: userId,
-			UUID: chapterUuid,
+			UserId:        userId,
+			UUID:          chapterUuid,
 			ChapterNumber: chapterNumber,
-			ChapterTitle: body.ChapterTitle,
+			ChapterTitle:  body.ChapterTitle,
 		}
 
-		updatedChapterInfo, updateChapterErr:= query_handlers.HandleUpdateChapterInfo(ctx, updateChapterParams, pgCore, pgCoreQueries)
+		updatedChapterInfo, updateChapterErr := query_handlers.HandleUpdateChapterInfo(ctx, updateChapterParams, pgCore, pgCoreQueries)
 		if updateChapterErr != nil {
 			http.Error(w, updateChapterErr.Message, updateChapterErr.Code)
 			return
 		}
 
 		type Response struct {
-			ChapterTitle string `json:"chapterTitle"`
-			ChapterNumber int	`json:"chapterNumber"`
+			ChapterTitle  string `json:"chapterTitle"`
+			ChapterNumber int    `json:"chapterNumber"`
 		}
 
 		response := Response{
-			ChapterTitle: updatedChapterInfo.Title,
+			ChapterTitle:  updatedChapterInfo.Title,
 			ChapterNumber: updatedChapterInfo.ChapterNumber,
 		}
 

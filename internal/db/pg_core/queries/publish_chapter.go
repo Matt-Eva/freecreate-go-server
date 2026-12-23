@@ -12,14 +12,14 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func PublishChapter(ctx context.Context, userId int64, chapterUuid uuid.UUID, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries)(bool, bool, *api_error.Error){
+func PublishChapter(ctx context.Context, userId int64, chapterUuid uuid.UUID, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries) (bool, bool, *api_error.Error) {
 	var published bool
 	var published_before bool
 
 	query := pgCoreQueries.PublishChapter()
 
 	args := pgx.NamedArgs{
-		"uuid": chapterUuid,
+		"uuid":    chapterUuid,
 		"user_id": userId,
 	}
 
@@ -28,9 +28,9 @@ func PublishChapter(ctx context.Context, userId int64, chapterUuid uuid.UUID, pg
 		logger.Log(queryErr)
 
 		apiErr := &api_error.Error{
-			Code: http.StatusInternalServerError,
+			Code:    http.StatusInternalServerError,
 			Message: api_error.InteralServerErrorMessage,
-			Error: queryErr,
+			Error:   queryErr,
 		}
 
 		return published, published_before, apiErr

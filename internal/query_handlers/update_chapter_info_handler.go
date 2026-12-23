@@ -11,7 +11,7 @@ import (
 )
 
 func HandleUpdateChapterInfo(ctx context.Context, params pg_core_types.UpdateChapterInfoParams, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries) (pg_core_types.UpdatedChapterInfo, *api_error.Error) {
-	
+
 	updatedChapterInfo, updateChapterinfoErr := pg_core_queries.UpdateChapterInfo(ctx, params, pgCore, pgCoreQueries)
 
 	return updatedChapterInfo, updateChapterinfoErr

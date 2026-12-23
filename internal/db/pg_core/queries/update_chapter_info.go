@@ -12,26 +12,26 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func UpdateChapterInfo(ctx context.Context, params pg_core_types.UpdateChapterInfoParams, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries)(pg_core_types.UpdatedChapterInfo, *api_error.Error) {
+func UpdateChapterInfo(ctx context.Context, params pg_core_types.UpdateChapterInfoParams, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries) (pg_core_types.UpdatedChapterInfo, *api_error.Error) {
 	var updatedChapterInfo pg_core_types.UpdatedChapterInfo
 
 	query := pgCoreQueries.UpdateChapterInfo()
 
 	args := pgx.NamedArgs{
-		"uuid": params.UUID,
-		"user_id": params.UserId,
-		"title": params.ChapterTitle,
+		"uuid":           params.UUID,
+		"user_id":        params.UserId,
+		"title":          params.ChapterTitle,
 		"chapter_number": params.ChapterNumber,
 	}
 
 	queryErr := pgCore.QueryRow(ctx, query, args).Scan(&updatedChapterInfo)
 	if queryErr != nil {
 		logger.Log(queryErr)
-		
+
 		apiErr := &api_error.Error{
-			Code: http.StatusInternalServerError,
+			Code:    http.StatusInternalServerError,
 			Message: api_error.InteralServerErrorMessage,
-			Error: queryErr,
+			Error:   queryErr,
 		}
 
 		return updatedChapterInfo, apiErr
