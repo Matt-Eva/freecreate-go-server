@@ -2,7 +2,6 @@ package pg_content_queries
 
 import (
 	"context"
-	"fmt"
 	"freecreate/internal/config"
 	pg_content_types "freecreate/internal/db/pg_content/types"
 	"freecreate/internal/lib/api_error"
@@ -28,8 +27,6 @@ func UpdateChapterContent(ctx context.Context, pgContentPools config.PgContentPo
 		"json_content": params.JsonContent,
 	}
 
-	fmt.Println(args)
-
 	queryErr := contentDb.QueryRow(ctx, query, args).Scan(&jsonContent)
 	if queryErr != nil {
 		logger.Log(queryErr)
@@ -42,8 +39,6 @@ func UpdateChapterContent(ctx context.Context, pgContentPools config.PgContentPo
 
 		return jsonContent, apiErr
 	}
-
-	fmt.Println(jsonContent)
 
 	return jsonContent, nil
 }

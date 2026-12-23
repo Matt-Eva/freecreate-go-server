@@ -3,7 +3,7 @@
     {{ if eq .type "paragraph" }}
       <p>
         {{ range .children }}
-          {{ .text }}
+          {{ template "render_content_style_component" . }}
         {{ end }}
       </p>
     {{ end }}
