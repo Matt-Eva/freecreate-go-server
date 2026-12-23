@@ -117,6 +117,8 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 			r.Patch("/chapter/{uuid}", web_api_handlers.UpdateChapterInfoHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
 			r.Patch("/chapter/{uuid}/number", web_api_handlers.UpdateChapterNumberHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
+			
+			r.Patch("/chapter/{uuid}/publish", web_api_handlers.PublishChapterHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
 			r.Get("/json-chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.GetJsonChapterContent(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 

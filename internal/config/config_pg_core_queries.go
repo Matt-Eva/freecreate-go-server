@@ -22,9 +22,12 @@ type PgCoreQueries struct {
 	getMyWritings        string
 	getMyWriting         string
 	updateWriting        string
+	updateWritingLastPublished string
 	createChapter        string
 	updateChapterInfo string
 	updateChapterNumber  string
+	publishChapter string
+	updateChapterPublishedBefore string
 	getMyWritingChapters string
 	getMyChapter         string
 }
@@ -85,6 +88,10 @@ func (q PgCoreQueries) UpdateWriting() string {
 	return q.updateWriting
 }
 
+func (q PgCoreQueries) UpdateWritingLastPublished() string {
+	return q.updateWritingLastPublished
+}
+
 func (q PgCoreQueries) CreateChapter() string {
 	return q.createChapter
 }
@@ -103,6 +110,14 @@ func (q PgCoreQueries) GetMyWritingChapters() string {
 
 func (q PgCoreQueries) GetMyChapter() string {
 	return q.getMyChapter
+}
+
+func (q PgCoreQueries) PublishChapter() string {
+	return q.publishChapter
+}
+
+func (q PgCoreQueries) UpdateChapterPublishedBefore() string{
+	return q.updateChapterPublishedBefore
 }
 
 func ConfigPgCoreQueries() (PgCoreQueries, error) {
@@ -206,6 +221,13 @@ func ConfigPgCoreQueries() (PgCoreQueries, error) {
 	}
 	q.updateWriting = string(updateWriting)
 
+	updateWritingLastPublished, updateWritingLastPublishedError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_writing_last_published.sql"))
+	if updateWritingLastPublishedError != nil {
+		logger.Log(updateWritingLastPublishedError)
+		return q, updateWritingLastPublishedError
+	}
+	q.updateWritingLastPublished = string(updateWritingLastPublished)
+
 	createChapter, createChapterError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "create_chapter.sql"))
 	if createChapterError != nil {
 		logger.Log(createChapterError)
@@ -226,6 +248,20 @@ func ConfigPgCoreQueries() (PgCoreQueries, error) {
 		return q, updateChapterNumberError
 	}
 	q.updateChapterNumber = string(updateChapterNumber)
+
+	publishChapter, publishChapterError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "publish_chapter.sql"))
+	if publishChapterError != nil {
+		logger.Log(publishChapterError)
+		return q, publishChapterError
+	}
+	q.publishChapter = string(publishChapter)
+
+	updateChapterPublishedBefore, updateChapterPublishedBeforeError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_chapter_published_before.sql"))
+	if updateChapterPublishedBeforeError != nil {
+		logger.Log(updateChapterPublishedBeforeError)
+		return q, updateChapterPublishedBeforeError
+	}
+	q.updateChapterPublishedBefore = string(updateChapterPublishedBefore)
 
 	getMyWritingChapters, getMyWritingChaptersError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "get_my_writing_chapters.sql"))
 	if getMyWritingChaptersError != nil {

@@ -14,6 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const writingUuid = document.getElementById("writing_uuid").value;
   const chapterContentDb = document.getElementById("chapter_content_db").value;
 
+  const publishButton = document.getElementById("publish_button");
+  const publishMessageBlock = document.getElementById("publish_message_block");
+
   const editChapterInfoForm = document.getElementById("edit_chapter_info_form");
   const editChapterTitleInput = document.getElementById("edit_chapter_title");
   const editChapterNumberInput = document.getElementById("edit_chapter_number");
@@ -36,11 +39,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // event listeners
 
+  publishButton.addEventListener("click", publishChapter);
+
   editChapterInfoForm.addEventListener("submit", updateChapterInfo);
 
   toggleEditChapterFormButton.addEventListener("click", toggleChapterInfoForm);
 
-  // update chapter
+  // publish / unpublish chatper
+
+  async function publishChapter() {
+    publishMessageBlock.textContent = "";
+
+    const requestObject = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken,
+      },
+    };
+
+    try {
+      const res = await fetch(
+        `/web-api/chapter/${chapterUuid}/publish`,
+        requestObject,
+      );
+
+      if (!res.ok) {
+        const error = await res.text();
+        throw new Error(error);
+      } else if (res.redirected) {
+        window.location.href = res.url;
+      } else {
+        const data = await res.json();
+        if (data.published) {
+          publishButton.textContent = "Unpublish";
+        } else {
+          publishButton.textContent = "Publish";
+        }
+      }
+    } catch (error) {
+      console.error(error);
+      publishMessageBlock.textContent = error.message;
+    }
+  }
+
+  // update chapter info
 
   async function updateChapterInfo(e) {
     e.preventDefault();
