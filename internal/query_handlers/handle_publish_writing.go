@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func HandlePublishWriting(ctx context.Context, userId int64, writingUuid uuid.UUID, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries)(bool, *api_error.Error){
+func HandlePublishWriting(ctx context.Context, userId int64, writingUuid uuid.UUID, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries) (bool, *api_error.Error) {
 
 	published, _, _, _, publishErr := pg_core_queries.PublishWriting(ctx, userId, writingUuid, pgCore, pgCoreQueries)
 	if publishErr != nil {

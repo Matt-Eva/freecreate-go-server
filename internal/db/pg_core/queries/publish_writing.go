@@ -13,7 +13,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func PublishWriting(ctx context.Context, userId int64, writingUuid uuid.UUID, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries)(bool, bool, time.Time, int64, *api_error.Error){
+func PublishWriting(ctx context.Context, userId int64, writingUuid uuid.UUID, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries) (bool, bool, time.Time, int64, *api_error.Error) {
 	var published bool
 	var published_before bool
 	var updated_at time.Time
@@ -23,7 +23,7 @@ func PublishWriting(ctx context.Context, userId int64, writingUuid uuid.UUID, pg
 
 	args := pgx.NamedArgs{
 		"user_id": userId,
-		"uuid": writingUuid,
+		"uuid":    writingUuid,
 	}
 
 	queryErr := pgCore.QueryRow(ctx, query, args).Scan(&published, &published_before, &updated_at, &id)
@@ -31,9 +31,9 @@ func PublishWriting(ctx context.Context, userId int64, writingUuid uuid.UUID, pg
 		logger.Log(queryErr)
 
 		apiErr := &api_error.Error{
-			Code: http.StatusInternalServerError,
+			Code:    http.StatusInternalServerError,
 			Message: api_error.InteralServerErrorMessage,
-			Error: queryErr,
+			Error:   queryErr,
 		}
 
 		return published, published_before, updated_at, id, apiErr

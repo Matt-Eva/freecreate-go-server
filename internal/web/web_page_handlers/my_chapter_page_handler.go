@@ -63,8 +63,8 @@ func MyChapterPageHandler(template *template.Template, sessionStore *sessions.Co
 
 		type PageData struct {
 			UniversalPageData
-			MyChapter pg_core_types.Chapter
-			MyWriting pg_core_types.MyWriting
+			MyChapter   pg_core_types.Chapter
+			MyWriting   pg_core_types.MyWriting
 			JsonContent map[string]any
 		}
 
@@ -74,8 +74,8 @@ func MyChapterPageHandler(template *template.Template, sessionStore *sessions.Co
 				LoggedInClass: "logged_in",
 				CsrfToken:     csrf.TemplateField(r),
 			},
-			MyChapter: myChapter,
-			MyWriting: myWriting,
+			MyChapter:   myChapter,
+			MyWriting:   myWriting,
 			JsonContent: jsonContent,
 		}
 

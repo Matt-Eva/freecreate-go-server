@@ -22,7 +22,7 @@ type PgCoreQueries struct {
 	getMyWritings                string
 	getMyWriting                 string
 	updateWriting                string
-	publishWriting string
+	publishWriting               string
 	updateWritingLastPublished   string
 	createChapter                string
 	updateChapterInfo            string
