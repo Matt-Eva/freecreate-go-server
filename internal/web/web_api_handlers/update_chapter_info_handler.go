@@ -2,7 +2,6 @@ package web_api_handlers
 
 import (
 	"encoding/json"
-	"fmt"
 	"freecreate/internal/config"
 	pg_core_types "freecreate/internal/db/pg_core/types"
 	"freecreate/internal/lib/api_error"
@@ -72,6 +71,28 @@ func UpdateChapterInfoHandler(sessionStore *sessions.CookieStore, valkeyClient v
 			return
 		}
 
-		fmt.Println(updatedChapterInfo)
+		type Response struct {
+			ChapterTitle string `json:"chapterTitle"`
+			ChapterNumber int	`json:"chapterNumber"`
+		}
+
+		response := Response{
+			ChapterTitle: updatedChapterInfo.Title,
+			ChapterNumber: updatedChapterInfo.ChapterNumber,
+		}
+
+		jsonRes, marshalErr := json.Marshal(response)
+		if marshalErr != nil {
+			logger.Log(marshalErr)
+			http.Error(w, api_error.InteralServerErrorMessage, http.StatusInternalServerError)
+			return
+		}
+
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusAccepted)
+		_, writeErr := w.Write(jsonRes)
+		if writeErr != nil {
+			logger.Log(writeErr)
+		}
 	}
 }

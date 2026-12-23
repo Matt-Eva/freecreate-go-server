@@ -71,11 +71,18 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         const data = await res.json();
         console.log(data);
+        renderUpdatedChapterInfo(data);
       }
     } catch (error) {
       console.error(error);
       editChapterInfoMessageBlock.textContent = error.message;
     }
+  }
+
+  function renderUpdatedChapterInfo(data) {
+    chapterInfoState.title = data.chapterTitle;
+    chapterInfoState.number = data.chapterNumber;
+    toggleChapterInfoForm();
   }
 
   // toggle chapter info form
