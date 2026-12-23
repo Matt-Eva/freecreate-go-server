@@ -466,12 +466,20 @@ document.addEventListener("DOMContentLoaded", () => {
     "reveal_update_chapter_number_form_button",
   );
 
+  const publishChapterButtons = document.getElementsByClassName(
+    "publish_chapter_button",
+  );
+
   for (const form of updateChapterNumberForms) {
     form.addEventListener("submit", handleUpdateChapterNumber);
   }
 
   for (const button of revealUpdateChapterNumberFormButtons) {
     button.addEventListener("click", toggleUpdateChapterNumberForm);
+  }
+
+  for (const button of publishChapterButtons) {
+    button.addEventListener("click", publishChapter);
   }
 
   function toggleUpdateChapterNumberForm(e) {
@@ -529,6 +537,47 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } catch (e) {
       console.error(e);
+    }
+  }
+
+  async function publishChapter(e) {
+    const requestObject = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken,
+      },
+    };
+
+    const chapterUuid = e.target.dataset.chapterUuid;
+
+    const messageBlock = document.getElementById(
+      `publish_chapter_message_block_${chapterUuid}`,
+    );
+
+    messageBlock.textContent = "";
+
+    try {
+      const res = await fetch(
+        `/web-api/chapter/${chapterUuid}/publish`,
+        requestObject,
+      );
+      if (!res.ok) {
+        const error = await res.text();
+        throw new Error(error);
+      } else if (res.redirected) {
+        window.location.href = res.url;
+      } else {
+        const data = await res.json();
+        if (data.published) {
+          e.target.textContent = "Unpublish";
+        } else {
+          e.target.textContent = "Publish";
+        }
+      }
+    } catch (error) {
+      console.error(error);
+      messageBlock.textContent = error.message;
     }
   }
 });

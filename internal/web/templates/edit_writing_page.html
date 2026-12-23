@@ -277,13 +277,19 @@
                   href="/my-writing/{{ $.MyWriting.UUID }}/my-chapter/{{ .UUID }}"
                   >view chapter</a
                 >
-                <p>
-                  {{ if .Published }}
-                    Published
-                  {{ else }}
-                    Unpublished
-                  {{ end }}
-                </p>
+                <div>
+                  <button
+                    class="publish_chapter_button"
+                    data-chapter-uuid="{{ .UUID }}"
+                  >
+                    {{ if .Published }}
+                      Unpublish
+                    {{ else }}
+                      Publish
+                    {{ end }}
+                  </button>
+                  <p id="publish_chapter_message_block_{{ .UUID }}"></p>
+                </div>
               </article>
             {{ end }}
           </section>
