@@ -50,9 +50,21 @@ func MyWritingPageHandler(template *template.Template, sessionStore *sessions.Co
 			return
 		}
 
+		getWritingChapterParams := pg_core_types.GetMyWritingChapterParams{
+			UserId: userId,
+			WritingId: myWriting.ID,
+		}
+
+		myChapters, getMyChaptersErr := query_handlers.HandleGetMyWritingChapters(ctx, pgCore, pgCoreQueries, getWritingChapterParams)
+		if getMyChaptersErr != nil {
+			http.Error(w, getMyChaptersErr.Message, getMyChaptersErr.Code)
+			return
+		}
+
 		type PageData struct {
 			UniversalPageData
 			MyWriting pg_core_types.MyWriting
+			Chapters []pg_core_types.Chapter
 		}
 
 		pageData := PageData{
@@ -62,6 +74,7 @@ func MyWritingPageHandler(template *template.Template, sessionStore *sessions.Co
 				CsrfToken:     csrf.TemplateField(r),
 			},
 			MyWriting: myWriting,
+			Chapters: myChapters,
 		}
 
 		err := template.ExecuteTemplate(w, "my_writing_page", pageData)

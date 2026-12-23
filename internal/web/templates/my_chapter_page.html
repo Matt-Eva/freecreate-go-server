@@ -16,11 +16,14 @@
       <div id="page_container">
         {{ template "sidebar_component" . }}
         <div id="page_content">
-          <a
-            href="/my-writing/{{ .MyWriting.UUID }}/my-chapter/{{ .MyChapter.UUID }}/edit"
-            >edit chapter</a
-          >
-          <p>{{ .JsonContent.root.children }}</p>
+          <nav>
+            <a href="/my-writing/{{ .MyWriting.UUID }}/edit">edit writing</a>
+            <a
+              href="/my-writing/{{ .MyWriting.UUID }}/my-chapter/{{ .MyChapter.UUID }}/edit"
+              >edit chapter</a
+            >
+          </nav>
+          <!-- <p>{{ .JsonContent.root.children }}</p> -->
           <br />
           <br />
           {{ template "render_content_component" .JsonContent }}
