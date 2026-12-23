@@ -112,6 +112,8 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 
 			r.Patch("/writing/{writing_uuid}", web_api_handlers.UpdateWritingHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
+			r.Patch("/writing/{writing_uuid}/publish", web_api_handlers.PublishWritingHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
+
 			r.Post("/chapter", web_api_handlers.CreateChapterHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
 			r.Patch("/chapter/{uuid}", web_api_handlers.UpdateChapterInfoHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))

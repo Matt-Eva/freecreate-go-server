@@ -22,6 +22,7 @@ type PgCoreQueries struct {
 	getMyWritings                string
 	getMyWriting                 string
 	updateWriting                string
+	publishWriting string
 	updateWritingLastPublished   string
 	createChapter                string
 	updateChapterInfo            string
@@ -86,6 +87,10 @@ func (q PgCoreQueries) GetMyWriting() string {
 
 func (q PgCoreQueries) UpdateWriting() string {
 	return q.updateWriting
+}
+
+func (q PgCoreQueries) PublishWriting() string {
+	return q.publishWriting
 }
 
 func (q PgCoreQueries) UpdateWritingLastPublished() string {
@@ -220,6 +225,13 @@ func ConfigPgCoreQueries() (PgCoreQueries, error) {
 		return q, updateWritingError
 	}
 	q.updateWriting = string(updateWriting)
+
+	publishWriting, publishWritingError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "publish_writing.sql"))
+	if publishWritingError != nil {
+		logger.Log(publishWritingError)
+		return q, publishWritingError
+	}
+	q.publishWriting = string(publishWriting)
 
 	updateWritingLastPublished, updateWritingLastPublishedError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_writing_last_published.sql"))
 	if updateWritingLastPublishedError != nil {
