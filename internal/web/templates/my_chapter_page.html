@@ -18,15 +18,7 @@
         <div id="page_content">
           My Chapter
           <p>{{ .JsonContent.root.children }}</p>
-          {{ range .JsonContent.root.children }}
-            {{ if eq .type "paragraph" }}
-              <p>
-                {{ range .children }}
-                  {{ .text }}
-                {{ end }}
-              </p>
-            {{ end }}
-          {{ end }}
+          {{ template "render_content_component" .JsonContent }}
         </div>
       </div>
 

@@ -1,0 +1,11 @@
+{{ define "render_content_component" }}
+  {{ range .root.children }}
+    {{ if eq .type "paragraph" }}
+      <p>
+        {{ range .children }}
+          {{ .text }}
+        {{ end }}
+      </p>
+    {{ end }}
+  {{ end }}
+{{ end }}
