@@ -15,7 +15,19 @@
 
       <div id="page_container">
         {{ template "sidebar_component" . }}
-        <div id="page_content">My Chapter</div>
+        <div id="page_content">
+          My Chapter
+          <p>{{ .JsonContent.root.children }}</p>
+          {{ range .JsonContent.root.children }}
+            {{ if eq .type "paragraph" }}
+              <p>
+                {{ range .children }}
+                  {{ .text }}
+                {{ end }}
+              </p>
+            {{ end }}
+          {{ end }}
+        </div>
       </div>
 
       {{ template "footer_component" . }}

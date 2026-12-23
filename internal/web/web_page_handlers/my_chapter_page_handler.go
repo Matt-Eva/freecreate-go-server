@@ -1,12 +1,17 @@
 package web_page_handlers
 
 import (
+	"fmt"
 	"freecreate/internal/config"
+	"freecreate/internal/lib/api_error"
 	"freecreate/internal/lib/logger"
+	"freecreate/internal/query_handlers"
 	"freecreate/internal/web/web_auth"
 	"html/template"
 	"net/http"
 
+	"github.com/go-chi/chi/v5"
+	"github.com/google/uuid"
 	"github.com/gorilla/csrf"
 	"github.com/gorilla/sessions"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -23,8 +28,39 @@ func MyChapterPageHandler(template *template.Template, sessionStore *sessions.Co
 			return
 		}
 
+		writingUuidParam := chi.URLParam(r, "writing_uuid")
+
+		chapterUuidParam := chi.URLParam(r, "chapter_uuid")
+
+		chapterUuid, parseChapterUuidErr := uuid.Parse(chapterUuidParam)
+		if parseChapterUuidErr != nil {
+			logger.Log(parseChapterUuidErr)
+			http.Error(w, api_error.InteralServerErrorMessage, http.StatusInternalServerError)
+			return
+		}
+
+		writingUuid, parseWritingUuidErr := uuid.Parse(writingUuidParam)
+		if parseWritingUuidErr != nil {
+			logger.Log(parseWritingUuidErr)
+			http.Error(w, api_error.InteralServerErrorMessage, http.StatusInternalServerError)
+			return
+		}
+
+		_, myChapter, getChapterErr := query_handlers.HandleGetEditChapter(ctx, pgCore, pgCoreQueries, pgContentPools, pgContentQueries, userId, writingUuid, chapterUuid)
+		if getChapterErr != nil {
+			http.Error(w, getChapterErr.Message, getChapterErr.Code)
+			return
+		}
+
+		jsonContent, jsonContentErr := query_handlers.HandleGetJsonChapterContent(ctx, userId, chapterUuid, myChapter.ContentDb, pgCore, pgCoreQueries, pgContentPools, pgContentQueries)
+		if jsonContentErr != nil {
+			http.Error(w, jsonContentErr.Message, jsonContentErr.Code)
+			return
+		}
+
 		type PageData struct {
 			UniversalPageData
+			JsonContent map[string]any
 		}
 
 		pageData := PageData{
@@ -33,7 +69,10 @@ func MyChapterPageHandler(template *template.Template, sessionStore *sessions.Co
 				LoggedInClass: "logged_in",
 				CsrfToken:     csrf.TemplateField(r),
 			},
+			JsonContent: jsonContent,
 		}
+
+		fmt.Println(pageData.JsonContent["root"])
 
 		err := template.ExecuteTemplate(w, "my_chapter_page", pageData)
 		if err != nil {

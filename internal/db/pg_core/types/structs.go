@@ -199,7 +199,7 @@ type CreatedChapter struct {
 	ChapterNumber int
 	Published     bool
 	UUID          uuid.UUID
-	ContentDb     int16
+	ContentDb     int
 }
 
 type UpdateChapterInfoParams struct {
@@ -239,5 +239,5 @@ type Chapter struct {
 	UUID          uuid.UUID
 	ChapterNumber int
 	Published     bool
-	ContentDb     int16
+	ContentDb     int
 }
