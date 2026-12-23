@@ -45,6 +45,12 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.href = res.url;
       } else {
         const data = await res.json();
+        console.log(data);
+        if (data.published) {
+          publishWritingButton.textContent = "Unpublish";
+        } else {
+          publishWritingButton.textContent = "Publish";
+        }
       }
     } catch (error) {
       console.error(error);
