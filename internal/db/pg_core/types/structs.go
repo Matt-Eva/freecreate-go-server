@@ -241,3 +241,21 @@ type Chapter struct {
 	Published     bool
 	ContentDb     int
 }
+
+// === Search Result Structs ===
+
+type GetBrowseParams struct {
+	WritingType   string
+	WritingTopics []string
+}
+
+type BrowseCardContent struct {
+	Title       string
+	Subtitle    string
+	Description string
+	WritingType string
+	Topics      []string
+	Uuid        uuid.UUID
+	CreatorName string
+	CreatorUuid uuid.UUID
+}

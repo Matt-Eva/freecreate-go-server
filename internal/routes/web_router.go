@@ -51,9 +51,9 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 
 		router.Get("/search/text", web_page_handlers.TextSearchPageHandler(templates, sessionStore, valkeyClient))
 
-		router.Get("/browse", web_page_handlers.BrowsePageHandler(templates, sessionStore, valkeyClient))
+		router.Get("/browse", web_page_handlers.BrowsePageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
-		router.Get("/browse/{writing_type}", web_page_handlers.BrowsePageHandler(templates, sessionStore, valkeyClient))
+		router.Get("/browse/{writing_type}", web_page_handlers.BrowsePageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
 		router.Get("/writing/{writing_uuid}", web_page_handlers.WritingPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
 

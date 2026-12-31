@@ -31,6 +31,7 @@ type PgCoreQueries struct {
 	updateChapterPublishedBefore string
 	getMyWritingChapters         string
 	getMyChapter                 string
+	getBrowseResultsByRank       string
 }
 
 func (q PgCoreQueries) GetUserByEmail() string {
@@ -123,6 +124,10 @@ func (q PgCoreQueries) PublishChapter() string {
 
 func (q PgCoreQueries) UpdateChapterPublishedBefore() string {
 	return q.updateChapterPublishedBefore
+}
+
+func (q PgCoreQueries) GetBrowseResultsByRank() string {
+	return q.getBrowseResultsByRank
 }
 
 func ConfigPgCoreQueries() (PgCoreQueries, error) {
@@ -288,6 +293,13 @@ func ConfigPgCoreQueries() (PgCoreQueries, error) {
 		return q, getMyChapterError
 	}
 	q.getMyChapter = string(getMyChapter)
+
+	getBrowseResultsByRank, getBrowseResultsByRankError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "get_browse_results_by_rank.sql"))
+	if getBrowseResultsByRankError != nil {
+		logger.Log(getBrowseResultsByRankError)
+		return q, getBrowseResultsByRankError
+	}
+	q.getBrowseResultsByRank = string(getBrowseResultsByRank)
 
 	msg := "Pg core queries loaded."
 	fmt.Println(msg)

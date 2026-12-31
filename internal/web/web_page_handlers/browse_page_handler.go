@@ -1,7 +1,7 @@
 package web_page_handlers
 
 import (
-	"fmt"
+	"freecreate/internal/config"
 	"freecreate/internal/lib/logger"
 	"freecreate/internal/query_handlers"
 	"freecreate/internal/web/web_auth"
@@ -11,10 +11,11 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/gorilla/csrf"
 	"github.com/gorilla/sessions"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/valkey-io/valkey-go"
 )
 
-func BrowsePageHandler(template *template.Template, sessionStore *sessions.CookieStore, valkeyClient valkey.Client) http.HandlerFunc {
+func BrowsePageHandler(template *template.Template, sessionStore *sessions.CookieStore, valkeyClient valkey.Client, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		ctx := r.Context()
 
@@ -27,9 +28,8 @@ func BrowsePageHandler(template *template.Template, sessionStore *sessions.Cooki
 		}
 
 		writingType := chi.URLParam(r, "writing_type")
-		fmt.Println("writingType:", writingType)
 
-		browseResults, browseQueryErr := query_handlers.HandleBrowse(writingType)
+		browseResults, browseQueryErr := query_handlers.HandleBrowse(ctx, pgCore, pgCoreQueries, writingType)
 		if browseQueryErr != nil {
 			http.Error(w, browseQueryErr.Message, browseQueryErr.Code)
 			return
@@ -37,15 +37,15 @@ func BrowsePageHandler(template *template.Template, sessionStore *sessions.Cooki
 
 		type PageData struct {
 			UniversalPageData
-			BrowseResults query_handlers.BrowseResults
+			BrowseResults []query_handlers.BrowseResults
 		}
-	
+
 		pageData := PageData{
 			UniversalPageData: UniversalPageData{
-				LoggedIn: loggedIn,
+				LoggedIn:      loggedIn,
 				LoggedInClass: loggedInClass,
-				IsAdult: true,
-				CsrfToken: csrf.TemplateField(r),
+				IsAdult:       true,
+				CsrfToken:     csrf.TemplateField(r),
 			},
 			BrowseResults: browseResults,
 		}

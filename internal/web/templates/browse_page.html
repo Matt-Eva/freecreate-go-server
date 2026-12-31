@@ -17,9 +17,12 @@
         {{ template "sidebar_component" . }}
         <div id="page_content">
           browse
-          {{ range .BrowseResults.Results }}
+          {{ range .BrowseResults }}
             <section>
               <h2>{{ .Type }}</h2>
+              {{ if eq (len .Results) 0 }}
+                <p><em>No search results.</em></p>
+              {{ end }}
               {{ range .Results }}
                 {{ .Title }}
               {{ end }}

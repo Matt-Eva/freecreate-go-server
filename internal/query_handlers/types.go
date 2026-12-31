@@ -1,24 +1,23 @@
 package query_handlers
 
-import "github.com/google/uuid"
+import (
+	pg_core_types "freecreate/internal/db/pg_core/types"
 
-type ResultsType struct {
-	Type string
-	Results []BrowseCardContent
-}
+	"github.com/google/uuid"
+)
 
 type BrowseResults struct {
-	Categories []string
-	Results []ResultsType
+	Type    string
+	Results []pg_core_types.BrowseCardContent
 }
 
 type BrowseCardContent struct {
-	Title string
-	Subtitle string
+	Title       string
+	Subtitle    string
 	Description string
 	WritingType string
-	Topics []string
+	Topics      []string
 	WritingUuid uuid.UUID
-	AuthorName string
-	AuthorUuid uuid.UUID
+	AuthorName  string
+	AuthorUuid  uuid.UUID
 }
