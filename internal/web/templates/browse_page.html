@@ -4,8 +4,10 @@
     <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Document</title>
+
       {{ template "globals_component" . }}
+
+      {{ .CsrfToken }}
     </head>
     <body class="{{ .LoggedInClass }}">
       {{ template "header_component" . }}
@@ -15,7 +17,14 @@
         {{ template "sidebar_component" . }}
         <div id="page_content">
           browse
-          <p>{{ .WritingType }}</p>
+          {{ range .BrowseResults.Results }}
+            <section>
+              <h2>{{ .Type }}</h2>
+              {{ range .Results }}
+                {{ .Title }}
+              {{ end }}
+            </section>
+          {{ end }}
         </div>
       </div>
 
