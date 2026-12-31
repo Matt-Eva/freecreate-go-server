@@ -24,7 +24,11 @@
                 <p><em>No search results.</em></p>
               {{ end }}
               {{ range .Results }}
-                {{ .Title }}
+                <article style="height:200px; width:200px; border:solid;">
+                  <p>{{ .Title }}</p>
+                  <p>{{ .CreatorName }}</p>
+                  <a href="/writing/{{ .Uuid }}">Read</a>
+                </article>
               {{ end }}
             </section>
           {{ end }}

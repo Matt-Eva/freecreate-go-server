@@ -2,7 +2,6 @@ package pg_core_queries
 
 import (
 	"context"
-	"fmt"
 	"freecreate/internal/config"
 	pg_core_types "freecreate/internal/db/pg_core/types"
 	"freecreate/internal/lib/api_error"
@@ -18,11 +17,8 @@ func GetBrowseResults(ctx context.Context, params pg_core_types.GetBrowseParams,
 
 	rankQuery := pgCoreQueries.GetBrowseResultsByRank()
 
-	fmt.Println(params.WritingType)
-
 	rankQueryArgs := pgx.NamedArgs{
 		"writing_type":  params.WritingType,
-		// "writing_topics": params.WritingTopics,
 	}
 
 	var rankResults []pg_core_types.BrowseCardContent
@@ -60,8 +56,6 @@ func GetBrowseResults(ctx context.Context, params pg_core_types.GetBrowseParams,
 	}
 
 	browseCardContent = append(browseCardContent, rankResults...)
-
-	fmt.Println(browseCardContent)
 
 	return browseCardContent, nil
 }
