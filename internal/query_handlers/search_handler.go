@@ -12,16 +12,16 @@ import (
 
 type SearchResults struct {
 	Topics []string
-	Tags	[]string
+	Tags   []string
 }
 
-func HandleSearch(ctx context.Context, valkeyClient valkey.Client, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, searchType string, writingType string, datePosted string, topics []string, tags []string)(SearchResults, *api_error.Error){
+func HandleSearch(ctx context.Context, valkeyClient valkey.Client, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, searchType string, writingType string, datePosted string, topics []string, tags []string) (SearchResults, *api_error.Error) {
 
 	var truncatedTopics []string
-	
+
 	for _, val := range topics {
-		if len(truncatedTopics) < 3{
-			if len(topics) > 1 && (val == "No Topic" || val == "No Genre"){
+		if len(truncatedTopics) < 3 {
+			if len(topics) > 1 && (val == "No Topic" || val == "No Genre") {
 				continue
 			}
 			truncatedTopics = append(truncatedTopics, val)
@@ -44,7 +44,7 @@ func HandleSearch(ctx context.Context, valkeyClient valkey.Client, pgCore *pgxpo
 
 	searchResults := SearchResults{
 		Topics: truncatedTopics,
-		Tags: truncatedTags,
+		Tags:   truncatedTags,
 	}
 
 	return searchResults, nil

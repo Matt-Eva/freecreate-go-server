@@ -6,7 +6,11 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
       {{ template "globals_component" . }}
-      <script defer src="/internal/web/static/js/edit_writing_page.js"></script>
+      <script
+        defer
+        type="module"
+        src="/internal/web/static/js/edit_writing_page.js"
+      ></script>
       <link
         rel="stylesheet"
         href="/internal/web/static/css/edit_writing_page.css"
@@ -266,20 +270,26 @@
                   </button>
                 </section>
                 <a
-                  href="/writing/{{ $.MyWriting.UUID }}/chapter/{{ .UUID }}/edit"
+                  href="/my-writing/{{ $.MyWriting.UUID }}/my-chapter/{{ .UUID }}/edit"
                   >edit chapter</a
                 >
                 <a
                   href="/my-writing/{{ $.MyWriting.UUID }}/my-chapter/{{ .UUID }}"
                   >view chapter</a
                 >
-                <p>
-                  {{ if .Published }}
-                    Published
-                  {{ else }}
-                    Unpublished
-                  {{ end }}
-                </p>
+                <div>
+                  <button
+                    class="publish_chapter_button"
+                    data-chapter-uuid="{{ .UUID }}"
+                  >
+                    {{ if .Published }}
+                      Unpublish
+                    {{ else }}
+                      Publish
+                    {{ end }}
+                  </button>
+                  <p id="publish_chapter_message_block_{{ .UUID }}"></p>
+                </div>
               </article>
             {{ end }}
           </section>

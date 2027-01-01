@@ -33,7 +33,9 @@ CREATE TABLE public.chapters (
     chapter_number integer NOT NULL,
     published boolean DEFAULT false NOT NULL,
     published_before boolean DEFAULT false NOT NULL,
-    content_db smallint NOT NULL
+    content_db smallint NOT NULL,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 
 
@@ -477,4 +479,5 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20260917234555'),
     ('20260927195007'),
     ('20261002191400'),
-    ('20261013211553');
+    ('20261013211553'),
+    ('20261223064847');
