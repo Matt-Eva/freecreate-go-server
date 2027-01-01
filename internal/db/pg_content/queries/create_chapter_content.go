@@ -13,7 +13,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func CreateChapterContent(ctx context.Context, dbNumber int16, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries, params pg_content_types.CreateChapterContentParams) *api_error.Error {
+func CreateChapterContent(ctx context.Context, dbNumber int, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries, params pg_content_types.CreateChapterContentParams) *api_error.Error {
 
 	var contentDb *pgxpool.Pool
 

@@ -12,7 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func HandleGetJsonChapterContent(ctx context.Context, userId int64, chapterUuid uuid.UUID, contentDb int, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries) (map[string]any, *api_error.Error) {
+func HandleGetMyJsonChapterContent(ctx context.Context, userId int64, chapterUuid uuid.UUID, contentDb int, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries) (map[string]any, *api_error.Error) {
 	var jsonChapterContent map[string]any
 
 	userUuid, userUuidErr := pg_core_queries.GetUserUuid(ctx, pgCore, pgCoreQueries, userId)
@@ -20,13 +20,13 @@ func HandleGetJsonChapterContent(ctx context.Context, userId int64, chapterUuid 
 		return jsonChapterContent, userUuidErr
 	}
 
-	jsonChapterContentParams := pg_content_types.GetJsonChapterContentParams{
+	jsonChapterContentParams := pg_content_types.GetMyJsonChapterContentParams{
 		ChapterUuid: chapterUuid,
 		UserUuid:    userUuid,
 		ContentDB:   contentDb,
 	}
 
-	jsonChapterContent, jsonChapterContentErr := pg_content_queries.GetJsonChapterContent(ctx, pgContentPools, pgContentQueries, jsonChapterContentParams)
+	jsonChapterContent, jsonChapterContentErr := pg_content_queries.GetMyJsonChapterContent(ctx, pgContentPools, pgContentQueries, jsonChapterContentParams)
 	if jsonChapterContentErr != nil {
 		return jsonChapterContent, jsonChapterContentErr
 	}

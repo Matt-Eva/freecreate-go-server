@@ -1,0 +1,9 @@
+{{ define "render_content_style_component" }}
+  {{ if eq .format 1.0 }}
+    <strong>{{ .text }}</strong>
+  {{ else if eq .format 2.0 }}
+    <em>{{ .text }}</em>
+  {{ else }}
+    {{ .text }}
+  {{ end }}
+{{ end }}

@@ -7,8 +7,10 @@ import {
   $createParagraphNode,
   $createTextNode,
   $getRoot,
+  $getSelection,
   configExtension,
   defineExtension,
+  SELECTION_CHANGE_COMMAND,
 } from "lexical";
 
 export default function initLexical() {
@@ -40,7 +42,7 @@ export default function initLexical() {
     async function fetchJsonContent(chapterUuid, chapterContentDb) {
       try {
         const res = await fetch(
-          `/web-api/json-chapter-content/${chapterUuid}/${chapterContentDb}`,
+          `/web-api/my-json-chapter-content/${chapterUuid}/${chapterContentDb}`,
         );
         if (!res.ok) {
           const error = await res.text();
@@ -118,7 +120,7 @@ export default function initLexical() {
           editor.read("force-commit", () => {
             const jsonState = editor.getEditorState().toJSON();
             console.log(jsonState);
-            updateChapterContent(chapterUuid, chapterContentDb, jsonState);
+            // updateChapterContent(chapterUuid, chapterContentDb, jsonState);
           });
         });
 
@@ -126,6 +128,11 @@ export default function initLexical() {
           if (timeoutId) {
             clearTimeout(timeoutId);
           }
+
+          editor.update(() => {
+            const selection = $getSelection();
+            console.log(selection);
+          });
 
           timeoutId = setTimeout(() => {
             console.log(editorState.toJSON());
@@ -140,5 +147,10 @@ export default function initLexical() {
 
     const editor = buildEditorFromExtensions(AppExtension);
     editor.setRootElement(lexicalRoot);
+
+    // editor.registerCommand(SELECTION_CHANGE_COMMAND, () => {
+    //   const selection = $getSelection();
+    //   console.log(selection);
+    // });
   }
 }
