@@ -57,7 +57,7 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 
 		router.Get("/writing/{writing_uuid}", web_page_handlers.WritingPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
-		// router.Get("/writing/{writing_uuid}/chapter/{chapter_uuid}")
+		router.Get("/writing/{writing_uuid}/chapter/{chapter_uuid}", web_page_handlers.ChapterPageHandler(templates, sessionStore, valkeyClient, pgCore, pgContentPools, pgCoreQueries, pgContentQueries))
 
 		// == Personal Pages ==
 		router.Get("/profile", web_page_handlers.ProfilePageHandler(sessionStore, valkeyClient, templates, pgCore, pgCoreQueries))
@@ -122,7 +122,7 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 
 			r.Patch("/chapter/{uuid}/publish", web_api_handlers.PublishChapterHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
-			r.Get("/json-chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.GetJsonChapterContent(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
+			r.Get("/my-json-chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.GetMyJsonChapterContent(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
 			r.Patch("/chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.UpdateChapterContentHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 		})

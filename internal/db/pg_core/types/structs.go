@@ -151,12 +151,15 @@ type GetWritingParams struct {
 }
 
 type Writing struct {
-	UUID        uuid.UUID
+	Id        int64
+	Uuid uuid.UUID
 	Title       string
 	Subtitle    string
 	Description string
 	Topics      []string
 	Tags        []string
+	CreatorUuid uuid.UUID
+	CreatorName string
 }
 
 type UpdateWritingParams struct {

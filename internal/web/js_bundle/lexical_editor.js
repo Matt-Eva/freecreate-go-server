@@ -42,7 +42,7 @@ export default function initLexical() {
     async function fetchJsonContent(chapterUuid, chapterContentDb) {
       try {
         const res = await fetch(
-          `/web-api/json-chapter-content/${chapterUuid}/${chapterContentDb}`,
+          `/web-api/my-json-chapter-content/${chapterUuid}/${chapterContentDb}`,
         );
         if (!res.ok) {
           const error = await res.text();

@@ -55,7 +55,7 @@ func MyChapterPageHandler(template *template.Template, sessionStore *sessions.Co
 			return
 		}
 
-		jsonContent, jsonContentErr := query_handlers.HandleGetJsonChapterContent(ctx, userId, chapterUuid, myChapter.ContentDb, pgCore, pgCoreQueries, pgContentPools, pgContentQueries)
+		jsonContent, jsonContentErr := query_handlers.HandleGetMyJsonChapterContent(ctx, userId, chapterUuid, myChapter.ContentDb, pgCore, pgCoreQueries, pgContentPools, pgContentQueries)
 		if jsonContentErr != nil {
 			http.Error(w, jsonContentErr.Message, jsonContentErr.Code)
 			return

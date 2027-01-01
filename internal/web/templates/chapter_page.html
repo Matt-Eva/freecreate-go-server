@@ -15,7 +15,15 @@
 
       <div id="page_container">
         {{ template "sidebar_component" . }}
-        <div id="page_content">chapter page</div>
+        <div id="page_content">
+          <h4>{{ .Writing.Title }}</h4>
+          <h2>Chapter Number {{ .Chapter.ChapterNumber }}</h2>
+          <h2>
+            {{ .Chapter.Title }}
+          </h2>
+          {{ template "render_content_component" .JsonContent }}
+          <!-- <p>Still renders</p> -->
+        </div>
       </div>
 
       {{ template "footer_component" . }}

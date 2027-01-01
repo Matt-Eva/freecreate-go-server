@@ -17,7 +17,7 @@ import (
 	"github.com/valkey-io/valkey-go"
 )
 
-func GetJsonChapterContent(sessionStore *sessions.CookieStore, valkeyClient valkey.Client, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries) http.HandlerFunc {
+func GetMyJsonChapterContent(sessionStore *sessions.CookieStore, valkeyClient valkey.Client, pgCore *pgxpool.Pool, pgCoreQueries config.PgCoreQueries, pgContentPools config.PgContentPools, pgContentQueries config.PgContentQueries) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		ctx := r.Context()
 
@@ -45,7 +45,7 @@ func GetJsonChapterContent(sessionStore *sessions.CookieStore, valkeyClient valk
 			return
 		}
 
-		jsonChapterContent, getJsonChapterContentErr := query_handlers.HandleGetJsonChapterContent(ctx, userId, chapterUuid, chapterContentDb, pgCore, pgCoreQueries, pgContentPools, pgContentQueries)
+		jsonChapterContent, getJsonChapterContentErr := query_handlers.HandleGetMyJsonChapterContent(ctx, userId, chapterUuid, chapterContentDb, pgCore, pgCoreQueries, pgContentPools, pgContentQueries)
 		if getJsonChapterContentErr != nil {
 			http.Error(w, getJsonChapterContentErr.Message, getJsonChapterContentErr.Code)
 			return
