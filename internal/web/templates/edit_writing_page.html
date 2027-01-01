@@ -25,6 +25,13 @@
       <div id="page_container">
         {{ template "sidebar_component" . }}
         <section id="page_content">
+          <button id="publish_writing_button">
+            {{ if .MyWriting.Published }}
+              Unpublish
+            {{ else }}
+              Publish
+            {{ end }}
+          </button>
           <button id="enable_edit_button">edit</button>
           <button hidden id="cancel_edit_button">cancel</button>
           <section id="edit_writing_div">

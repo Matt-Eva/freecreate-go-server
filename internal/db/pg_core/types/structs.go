@@ -151,12 +151,15 @@ type GetWritingParams struct {
 }
 
 type Writing struct {
-	UUID        uuid.UUID
+	Id        int64
+	Uuid uuid.UUID
 	Title       string
 	Subtitle    string
 	Description string
 	Topics      []string
 	Tags        []string
+	CreatorUuid uuid.UUID
+	CreatorName string
 }
 
 type UpdateWritingParams struct {
@@ -199,7 +202,7 @@ type CreatedChapter struct {
 	ChapterNumber int
 	Published     bool
 	UUID          uuid.UUID
-	ContentDb     int16
+	ContentDb     int
 }
 
 type UpdateChapterInfoParams struct {
@@ -239,5 +242,23 @@ type Chapter struct {
 	UUID          uuid.UUID
 	ChapterNumber int
 	Published     bool
-	ContentDb     int16
+	ContentDb     int
+}
+
+// === Search Result Structs ===
+
+type GetBrowseParams struct {
+	WritingType   string
+	WritingTopics []string
+}
+
+type BrowseCardContent struct {
+	Title       string
+	Subtitle    string
+	Description string
+	WritingType string
+	Topics      []string
+	Uuid        uuid.UUID
+	CreatorName string
+	CreatorUuid uuid.UUID
 }

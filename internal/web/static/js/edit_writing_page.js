@@ -16,6 +16,47 @@ document.addEventListener("DOMContentLoaded", () => {
   const writingUuid = document.getElementById("writing_uuid").value;
   console.log(writingUuid);
 
+  // publish writing section
+
+  const publishWritingButton = document.getElementById(
+    "publish_writing_button",
+  );
+
+  publishWritingButton.addEventListener("click", publishWriting);
+
+  async function publishWriting() {
+    const requestObject = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken,
+      },
+    };
+
+    try {
+      const res = await fetch(
+        `/web-api/writing/${writingUuid}/publish`,
+        requestObject,
+      );
+      if (!res.ok) {
+        const error = await res.text();
+        throw new Error(error);
+      } else if (res.redirected) {
+        window.location.href = res.url;
+      } else {
+        const data = await res.json();
+        console.log(data);
+        if (data.published) {
+          publishWritingButton.textContent = "Unpublish";
+        } else {
+          publishWritingButton.textContent = "Publish";
+        }
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   // ========== EDIT WRITING SECTION ===================================
 
   // DOM Elements

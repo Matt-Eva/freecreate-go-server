@@ -60,8 +60,6 @@ func UpdateChapterContentHandler(sessionStore *sessions.CookieStore, valkeyClien
 			return
 		}
 
-		fmt.Println(body)
-
 		jsonChapterContent, updateChapterContentErr := query_handlers.HandleUpdateChapterContent(ctx, userId, chapterUuid, contentDb, body.JsonContent, pgCore, pgCoreQueries, pgContentPools, pgContentQueries)
 
 		if updateChapterContentErr != nil {

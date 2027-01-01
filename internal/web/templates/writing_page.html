@@ -15,7 +15,28 @@
 
       <div id="page_container">
         {{ template "sidebar_component" . }}
-        <div id="page_content">Writing page</div>
+        <div id="page_content">
+          Writing page
+          <section>
+            <h2>{{ .Writing.Title }}</h2>
+            <h3>{{ .Writing.Subtitle }}</h3>
+            <p>{{ .Writing.CreatorName }}</p>
+          </section>
+          <section>
+            {{ if eq (len .Chapters) 0 }}
+              <p><em>There are no chapters published yet.</em></p>
+            {{ end }}
+            {{ range .Chapters }}
+              <article>
+                <h4>{{ .Title }}</h4>
+                <p>{{ .ChapterNumber }}</p>
+                <a href="/writing/{{ $.Writing.Uuid }}/chapter/{{ .UUID }}"
+                  >Read</a
+                >
+              </article>
+            {{ end }}
+          </section>
+        </div>
       </div>
 
       {{ template "footer_component" . }}

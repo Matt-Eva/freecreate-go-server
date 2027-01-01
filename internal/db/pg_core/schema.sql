@@ -173,6 +173,7 @@ CREATE TABLE public.writings (
     published_before boolean DEFAULT false NOT NULL,
     last_published timestamp without time zone DEFAULT CURRENT_TIMESTAMP NOT NULL,
     is_adult boolean DEFAULT true,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
     CONSTRAINT writings_description_check CHECK ((length(description) < 300)),
     CONSTRAINT writings_subtitle_check CHECK ((length(subtitle) < 100)),
     CONSTRAINT writings_tags_check CHECK ((cardinality(tags) <= 20)),
@@ -480,4 +481,5 @@ INSERT INTO public.schema_migrations (version) VALUES
     ('20260927195007'),
     ('20261002191400'),
     ('20261013211553'),
-    ('20261223064847');
+    ('20261223064847'),
+    ('20261223135220');

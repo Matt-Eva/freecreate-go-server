@@ -2,7 +2,6 @@ package query_handlers
 
 import (
 	"context"
-	"fmt"
 	"freecreate/internal/config"
 	pg_content_queries "freecreate/internal/db/pg_content/queries"
 	pg_content_types "freecreate/internal/db/pg_content/types"
@@ -27,8 +26,6 @@ func HandleUpdateChapterContent(ctx context.Context, userId int64, chapterUuid u
 		ContentDb:   contentDb,
 		JsonContent: jsonContent,
 	}
-
-	fmt.Println(params)
 
 	jsonChapterContent, updateChapterErr := pg_content_queries.UpdateChapterContent(ctx, pgContentPools, pgContentQueries, params)
 	if updateChapterErr != nil {
