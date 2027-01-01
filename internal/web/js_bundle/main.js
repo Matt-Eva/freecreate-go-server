@@ -1,20 +1,5 @@
-import HelloWorld from "./test_module";
-import { createEditor } from "lexical";
-import InitSignupPage from "./signup_page/signup_page";
+import initLexical from "./lexical_editor";
 
-// HelloWorld();
-console.log("running js bundle");
+console.log("running bundle js");
 
-const config = {
-  namespace: "MyEditor",
-  onError: console.error,
-};
-
-const editor = createEditor(config);
-
-const editorRoot = document.getElementById("lexical-editor");
-
-editor.setRootElement(editorRoot);
-// console.log(editor);
-
-// InitSignupPage();
+initLexical();

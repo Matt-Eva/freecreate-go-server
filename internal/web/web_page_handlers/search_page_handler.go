@@ -32,21 +32,21 @@ func SearchPageHandler(searchTmpl *template.Template, sessionStore *sessions.Coo
 
 		searchTypeParams := query["searchType"]
 		searchType := "Both"
-		if len(searchTypeParams) > 0{
+		if len(searchTypeParams) > 0 {
 			searchType = searchTypeParams[0]
 		}
 		fmt.Println(searchType)
 
 		writingTypeParams := query["writingType"]
 		writingType := "All"
-		if len(writingTypeParams) > 0{
+		if len(writingTypeParams) > 0 {
 			writingType = writingTypeParams[0]
 		}
 		fmt.Println(writingType)
 
 		datePostedParams := query["datePosted"]
 		datePosted := "All Time"
-		if len(datePostedParams) >0{
+		if len(datePostedParams) > 0 {
 			datePosted = datePostedParams[0]
 		}
 		fmt.Println(datePosted)
@@ -60,7 +60,7 @@ func SearchPageHandler(searchTmpl *template.Template, sessionStore *sessions.Coo
 
 		searchResults, searchErr := query_handlers.HandleSearch(ctx, valkeyClient, pgCore, pgCoreQueries, searchType, writingType, datePosted, topics, tags)
 		if searchErr != nil {
-			
+
 		}
 
 		type PageData struct {

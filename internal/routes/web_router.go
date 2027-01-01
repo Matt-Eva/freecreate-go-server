@@ -57,6 +57,8 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 
 		router.Get("/writing/{writing_uuid}", web_page_handlers.WritingPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
+		// router.Get("/writing/{writing_uuid}/chapter/{chapter_uuid}")
+
 		// == Personal Pages ==
 		router.Get("/profile", web_page_handlers.ProfilePageHandler(sessionStore, valkeyClient, templates, pgCore, pgCoreQueries))
 
@@ -76,11 +78,11 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 
 		router.Get("/my-writing/{writing_uuid}/stats", web_page_handlers.MyWritingStatsPageHandler(templates, sessionStore, valkeyClient))
 
-		router.Get("/writing/{writing_uuid}/edit", web_page_handlers.EditWritingPageHandler(*templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
+		router.Get("/my-writing/{writing_uuid}/edit", web_page_handlers.EditWritingPageHandler(*templates, sessionStore, valkeyClient, pgCore, pgCoreQueries))
 
 		router.Get("/my-writing/{writing_uuid}/my-chapter/{chapter_uuid}", web_page_handlers.MyChapterPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
-		router.Get("/writing/{writing_uuid}/chapter/{chapter_uuid}/edit", web_page_handlers.EditChapterPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
+		router.Get("/my-writing/{writing_uuid}/my-chapter/{chapter_uuid}/edit", web_page_handlers.EditChapterPageHandler(templates, sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
 		router.Get("/my-library", web_page_handlers.MyLibraryPageHandler(templates))
 
@@ -112,7 +114,15 @@ func ConfigureWebRouter(router chi.Router, sessionStore *sessions.CookieStore, v
 
 			r.Post("/chapter", web_api_handlers.CreateChapterHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 
+			r.Patch("/chapter/{uuid}", web_api_handlers.UpdateChapterInfoHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
+
 			r.Patch("/chapter/{uuid}/number", web_api_handlers.UpdateChapterNumberHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
+
+			r.Patch("/chapter/{uuid}/publish", web_api_handlers.PublishChapterHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries))
+
+			r.Get("/json-chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.GetJsonChapterContent(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
+
+			r.Patch("/chapter-content/{chapter_uuid}/{chapter_content_db}", web_api_handlers.UpdateChapterContentHandler(sessionStore, valkeyClient, pgCore, pgCoreQueries, pgContentPools, pgContentQueries))
 		})
 
 	})

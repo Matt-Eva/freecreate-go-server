@@ -8,22 +8,28 @@ import (
 )
 
 type PgCoreQueries struct {
-	getUserByEmail       string
-	createUser           string
-	getUserInfo          string
-	deleteUser           string
-	updateUserInfo       string
-	createCreator        string
-	getMyCreators        string
-	getMyCreator         string
-	getMyCreatorWritings string
-	createWriting        string
-	getMyWritings        string
-	getMyWriting         string
-	updateWriting        string
-	createChapter        string
-	updateChapterNumber  string
-	getMyWritingChapters string
+	getUserByEmail               string
+	createUser                   string
+	getUserInfo                  string
+	deleteUser                   string
+	getUserUUID                  string
+	updateUserInfo               string
+	createCreator                string
+	getMyCreators                string
+	getMyCreator                 string
+	getMyCreatorWritings         string
+	createWriting                string
+	getMyWritings                string
+	getMyWriting                 string
+	updateWriting                string
+	updateWritingLastPublished   string
+	createChapter                string
+	updateChapterInfo            string
+	updateChapterNumber          string
+	publishChapter               string
+	updateChapterPublishedBefore string
+	getMyWritingChapters         string
+	getMyChapter                 string
 }
 
 func (q PgCoreQueries) GetUserByEmail() string {
@@ -44,6 +50,10 @@ func (q PgCoreQueries) UpdateUserInfo() string {
 
 func (q PgCoreQueries) DeleteUser() string {
 	return q.deleteUser
+}
+
+func (q PgCoreQueries) GetUserUUID() string {
+	return q.getUserUUID
 }
 
 func (q PgCoreQueries) CreateCreator() string {
@@ -78,8 +88,16 @@ func (q PgCoreQueries) UpdateWriting() string {
 	return q.updateWriting
 }
 
+func (q PgCoreQueries) UpdateWritingLastPublished() string {
+	return q.updateWritingLastPublished
+}
+
 func (q PgCoreQueries) CreateChapter() string {
 	return q.createChapter
+}
+
+func (q PgCoreQueries) UpdateChapterInfo() string {
+	return q.updateChapterInfo
 }
 
 func (q PgCoreQueries) UpdateChapterNumber() string {
@@ -88,6 +106,18 @@ func (q PgCoreQueries) UpdateChapterNumber() string {
 
 func (q PgCoreQueries) GetMyWritingChapters() string {
 	return q.getMyWritingChapters
+}
+
+func (q PgCoreQueries) GetMyChapter() string {
+	return q.getMyChapter
+}
+
+func (q PgCoreQueries) PublishChapter() string {
+	return q.publishChapter
+}
+
+func (q PgCoreQueries) UpdateChapterPublishedBefore() string {
+	return q.updateChapterPublishedBefore
 }
 
 func ConfigPgCoreQueries() (PgCoreQueries, error) {
@@ -127,6 +157,13 @@ func ConfigPgCoreQueries() (PgCoreQueries, error) {
 		return q, deleteUserErr
 	}
 	q.deleteUser = string(deleteUser)
+
+	getUserUUID, getUserUUIDErr := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "get_user_uuid.sql"))
+	if getUserUUIDErr != nil {
+		logger.Log(getUserUUIDErr)
+		return q, getUserUUIDErr
+	}
+	q.getUserUUID = string(getUserUUID)
 
 	createCreator, createCreatorErr := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "create_creator.sql"))
 	if createCreatorErr != nil {
@@ -184,12 +221,26 @@ func ConfigPgCoreQueries() (PgCoreQueries, error) {
 	}
 	q.updateWriting = string(updateWriting)
 
+	updateWritingLastPublished, updateWritingLastPublishedError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_writing_last_published.sql"))
+	if updateWritingLastPublishedError != nil {
+		logger.Log(updateWritingLastPublishedError)
+		return q, updateWritingLastPublishedError
+	}
+	q.updateWritingLastPublished = string(updateWritingLastPublished)
+
 	createChapter, createChapterError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "create_chapter.sql"))
 	if createChapterError != nil {
 		logger.Log(createChapterError)
 		return q, createChapterError
 	}
 	q.createChapter = string(createChapter)
+
+	updateChapterInfo, updateChapterInfoError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_chapter_info.sql"))
+	if updateChapterInfoError != nil {
+		logger.Log(updateChapterInfoError)
+		return q, updateChapterInfoError
+	}
+	q.updateChapterInfo = string(updateChapterInfo)
 
 	updateChapterNumber, updateChapterNumberError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_chapter_number.sql"))
 	if updateChapterNumberError != nil {
@@ -198,12 +249,33 @@ func ConfigPgCoreQueries() (PgCoreQueries, error) {
 	}
 	q.updateChapterNumber = string(updateChapterNumber)
 
+	publishChapter, publishChapterError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "publish_chapter.sql"))
+	if publishChapterError != nil {
+		logger.Log(publishChapterError)
+		return q, publishChapterError
+	}
+	q.publishChapter = string(publishChapter)
+
+	updateChapterPublishedBefore, updateChapterPublishedBeforeError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "update_chapter_published_before.sql"))
+	if updateChapterPublishedBeforeError != nil {
+		logger.Log(updateChapterPublishedBeforeError)
+		return q, updateChapterPublishedBeforeError
+	}
+	q.updateChapterPublishedBefore = string(updateChapterPublishedBefore)
+
 	getMyWritingChapters, getMyWritingChaptersError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "get_my_writing_chapters.sql"))
 	if getMyWritingChaptersError != nil {
 		logger.Log(getMyWritingChaptersError)
 		return q, getMyWritingChaptersError
 	}
 	q.getMyWritingChapters = string(getMyWritingChapters)
+
+	getMyChapter, getMyChapterError := os.ReadFile(filepath.Join("./internal/db/pg_core/query_files", "get_my_chapter.sql"))
+	if getMyChapterError != nil {
+		logger.Log(getMyChapterError)
+		return q, getMyChapterError
+	}
+	q.getMyChapter = string(getMyChapter)
 
 	msg := "Pg core queries loaded."
 	fmt.Println(msg)

@@ -1,4 +1,4 @@
-import checkTagLength from "./lib/check_tag_length";
+import checkTagLength from "./lib/check_tag_length.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   console.log("running edit writing page");
@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Writing UUID
 
   const writingUuid = document.getElementById("writing_uuid").value;
+  console.log(writingUuid);
 
   // ========== EDIT WRITING SECTION ===================================
 
@@ -358,13 +359,84 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderNewChapter(data) {
+    console.log(data);
     const chapterCard = document.createElement("article");
 
     const title = document.createElement("p");
-    title.textContent = data.title;
+    title.textContent = `Chapter Title: ${data.title}`;
 
-    const number = document.createElement("p");
-    number.textContent = "Chapter Number: " + data.chapterNumber;
+    const chapterNumberSection = document.createElement("section");
+
+    const chapterNumber = document.createElement("p");
+    chapterNumber.textContent = "Chapter Number: ";
+
+    const chapterNumberSpan = document.createElement("span");
+    chapterNumberSpan.textContent = data.chapterNumber;
+    chapterNumberSpan.id = `${data.uuid}_chapter_number`;
+
+    chapterNumber.append(chapterNumberSpan);
+
+    const updateChapterNumberForm = document.createElement("form");
+    updateChapterNumberForm.className = "update_chapter_number_form";
+    updateChapterNumberForm.id = `${data.uuid}_update_chapter_number_form`;
+    updateChapterNumberForm.hidden = true;
+
+    const chapterNumberInputLabel = document.createElement("label");
+    chapterNumberInputLabel.textContent = "New Chapter Number";
+    chapterNumberInputLabel.for = `${data.uuid}_new_chapter_number_input`;
+
+    const chapterNumberInput = document.createElement("input");
+    chapterNumberInput.id = `${data.uuid}_new_chapter_number_input`;
+    chapterNumberInput.name = "new_chapter_number_input";
+    chapterNumberInput.type = "number";
+
+    const hiddenChapterUuidInput = document.createElement("input");
+    hiddenChapterUuidInput.hidden = true;
+    hiddenChapterUuidInput.name = "chapter_uuid_input";
+    hiddenChapterUuidInput.value = `${data.uuid}`;
+
+    const submitChapterNumberInput = document.createElement("input");
+    submitChapterNumberInput.type = "submit";
+
+    updateChapterNumberForm.append(
+      chapterNumberInputLabel,
+      chapterNumberInput,
+      hiddenChapterUuidInput,
+      submitChapterNumberInput,
+    );
+
+    updateChapterNumberForm.addEventListener(
+      "submit",
+      handleUpdateChapterNumber,
+    );
+
+    const toggleChapterNumberFormButton = document.createElement("button");
+    toggleChapterNumberFormButton.textContent = "Edit Chapter Number";
+    toggleChapterNumberFormButton.className =
+      "reveal_update_chapter_number_form_button";
+    toggleChapterNumberFormButton.id = `${data.uuid}_reveal_update_chapter_number_form_button`;
+    toggleChapterNumberFormButton.name = `${data.uuid}`;
+
+    toggleChapterNumberFormButton.addEventListener(
+      "click",
+      toggleUpdateChapterNumberForm,
+    );
+
+    chapterNumberSection.append(
+      chapterNumber,
+      updateChapterNumberForm,
+      toggleChapterNumberFormButton,
+    );
+
+    const editLink = document.createElement("a");
+    editLink.textContent = "edit chapter";
+    editLink.href = `/writing/${writingUuid}/chapter/${data.uuid}/edit`;
+
+    console.log(editLink);
+
+    const viewLink = document.createElement("a");
+    viewLink.textContent = "view chapter";
+    viewLink.href = `/my-writing/${writingUuid}/my-chapter/${data.uuid}`;
 
     const published = document.createElement("p");
     if (data.published) {
@@ -373,7 +445,13 @@ document.addEventListener("DOMContentLoaded", () => {
       published.textContent = "Unpublished";
     }
 
-    chapterCard.append(title, number, published);
+    chapterCard.append(
+      title,
+      chapterNumberSection,
+      editLink,
+      viewLink,
+      published,
+    );
 
     chapterContainer.prepend(chapterCard);
   }
@@ -388,12 +466,20 @@ document.addEventListener("DOMContentLoaded", () => {
     "reveal_update_chapter_number_form_button",
   );
 
+  const publishChapterButtons = document.getElementsByClassName(
+    "publish_chapter_button",
+  );
+
   for (const form of updateChapterNumberForms) {
     form.addEventListener("submit", handleUpdateChapterNumber);
   }
 
   for (const button of revealUpdateChapterNumberFormButtons) {
     button.addEventListener("click", toggleUpdateChapterNumberForm);
+  }
+
+  for (const button of publishChapterButtons) {
+    button.addEventListener("click", publishChapter);
   }
 
   function toggleUpdateChapterNumberForm(e) {
@@ -451,6 +537,47 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } catch (e) {
       console.error(e);
+    }
+  }
+
+  async function publishChapter(e) {
+    const requestObject = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken,
+      },
+    };
+
+    const chapterUuid = e.target.dataset.chapterUuid;
+
+    const messageBlock = document.getElementById(
+      `publish_chapter_message_block_${chapterUuid}`,
+    );
+
+    messageBlock.textContent = "";
+
+    try {
+      const res = await fetch(
+        `/web-api/chapter/${chapterUuid}/publish`,
+        requestObject,
+      );
+      if (!res.ok) {
+        const error = await res.text();
+        throw new Error(error);
+      } else if (res.redirected) {
+        window.location.href = res.url;
+      } else {
+        const data = await res.json();
+        if (data.published) {
+          e.target.textContent = "Unpublish";
+        } else {
+          e.target.textContent = "Publish";
+        }
+      }
+    } catch (error) {
+      console.error(error);
+      messageBlock.textContent = error.message;
     }
   }
 });

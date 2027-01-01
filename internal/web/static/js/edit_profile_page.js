@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("could not retrieve csrfToken!", csrfToken);
     return;
   }
+  console.log(csrfToken);
 
   // ============== DOM Elements ============
   const updateProfileForm = document.getElementById("update_profile_form");
@@ -61,10 +62,12 @@ document.addEventListener("DOMContentLoaded", () => {
       readingHistory,
     };
 
+    console.log(csrfToken);
+
     const requestObject = {
       method: "PATCH",
       headers: {
-        "Conte-Type": "application/json",
+        "Content-Type": "application/json",
         "X-CSRF-Token": csrfToken,
       },
       body: JSON.stringify(requestBody),
@@ -90,5 +93,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function cancelUpdate() {
     window.location.href = "/profile";
+  }
+
+  // ===== troubleshooting endpoint
+
+  const testEndpointButton = document.getElementById("test_endpoint_button");
+
+  testEndpointButton.addEventListener("click", testEndpoint);
+
+  async function testEndpoint() {
+    const requestBody = {
+      test: "test",
+    };
+
+    const requestObject = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": csrfToken,
+      },
+      body: JSON.stringify(requestBody),
+    };
+    try {
+      const res = await fetch("/web-api/test-bundle-endpoint", requestObject);
+      if (!res.ok) {
+        const error = await res.text();
+        throw new Error(error);
+      }
+    } catch (e) {
+      console.error(e);
+    }
   }
 });

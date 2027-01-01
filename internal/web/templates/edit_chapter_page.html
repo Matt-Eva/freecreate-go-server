@@ -7,6 +7,14 @@
 
       {{ template "globals_component" . }}
 
+
+      <script defer src="/internal/web/static/js/edit_chapter_page.js"></script>
+
+      <link
+        rel="stylesheet"
+        href="/internal/web/static/css/edit_chapter_page.css"
+      />
+
       {{ .CsrfToken }}
     </head>
     <body class="{{ .LoggedInClass }}">
@@ -15,7 +23,73 @@
 
       <div id="page_container">
         {{ template "sidebar_component" . }}
-        <div id="page_content">Edit chapter page</div>
+
+
+        <div id="page_content">
+          <input type="hidden" value="{{ .Chapter.UUID }}" id="chapter_uuid" />
+          <input type="hidden" value="{{ .Writing.UUID }}" id="writing_uuid" />
+          <input
+            type="hidden"
+            value="{{ .Chapter.ContentDb }}"
+            id="chapter_content_db"
+          />
+          <section>
+            <div>
+              <a href="/my-writing/{{ .Writing.UUID }}/edit">edit writing</a>
+            </div>
+            <div>
+              <button id="publish_button">
+                {{ if .Chapter.Published }}
+                  Unpublish
+                {{ else }}
+                  Publish
+                {{ end }}
+              </button>
+              <p id="publish_message_block"></p>
+            </div>
+          </section>
+          <section>
+            <form id="edit_chapter_info_form">
+              <label for="edit_chapter_title_input">Title</label>
+              <input
+                type="text"
+                id="edit_chapter_title"
+                value="{{ .Chapter.Title }}"
+                disabled
+              />
+              <label for="edit_chapter_number_input">Chapter Number</label>
+              <input
+                type="number"
+                id="edit_chapter_number"
+                value="{{ .Chapter.ChapterNumber }}"
+                disabled
+              />
+              <input
+                id="submit_edit_chapter_form_button"
+                type="submit"
+                value="save"
+                hidden
+              />
+            </form>
+            <p id="edit_chapter_info_message_block"></p>
+            <button id="edit_chapter_info_button">Edit</button>
+          </section>
+          <section>
+            <div>
+              <p id="saving_message"></p>
+              <button id="editor_save_button">Save</button>
+            </div>
+            <div id="editor-wrapper">
+              <div
+                id="lexical-editor"
+                contenteditable="true"
+                role="textbox"
+                aria-label="Rich text editor"
+                aria-multiline="true"
+              ></div>
+            </div>
+          </section>
+        </div>
       </div>
 
       {{ template "footer_component" . }}
